@@ -1,0 +1,2991 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Asira Wedding | The Operating System for Professional Weddings
+    </title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Tailwind Config -->
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              cream: { 50: "#FDFBF7", 100: "#F7F4EB", 200: "#EAE5D5" },
+              gold: {
+                100: "#F9F1D8",
+                400: "#E5C568",
+                500: "#D4AF37",
+                600: "#B39126",
+              },
+              charcoal: { 800: "#2C2C2C", 900: "#1A1A1A" },
+              stone: { 500: "#666666", 900: "#1C1917" },
+            },
+            fontFamily: {
+              serif: ['"Playfair Display"', "serif"],
+              sans: ['"Inter"', "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      .glass {
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+      }
+      .fade-in-up {
+        animation: fadeInUp 0.8s ease-out forwards;
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      .delay-100 {
+        animation-delay: 0.1s;
+      }
+      .delay-200 {
+        animation-delay: 0.2s;
+      }
+      @keyframes fadeInUp {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .device-shadow {
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+      }
+      .hover-lift:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+      }
+
+      /* Utility for SPA toggling */
+      .hidden-section {
+        display: none !important;
+      }
+
+      /* Dashboard specific scrollbar */
+      .dash-scroll::-webkit-scrollbar {
+        width: 6px;
+      }
+      .dash-scroll::-webkit-scrollbar-track {
+        background: #f1f1f1;
+      }
+      .dash-scroll::-webkit-scrollbar-thumb {
+        background: #d4d4d4;
+        border-radius: 4px;
+      }
+      .dash-scroll::-webkit-scrollbar-thumb:hover {
+        background: #a3a3a3;
+      }
+    </style>
+  </head>
+  <body
+    class="bg-cream-50 text-charcoal-900 font-sans antialiased overflow-x-hidden"
+  >
+    <!-- Navbar (Visible only on Landing Pages) -->
+    <nav
+      id="main-navbar"
+      class="fixed w-full z-50 glass transition-all duration-300"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-20">
+          <!-- Logo -->
+          <a
+            href="#"
+            onclick="showPage('home')"
+            class="flex-shrink-0 flex items-center gap-2 cursor-pointer group"
+          >
+            <div
+              class="w-8 h-8 bg-gold-500 rounded-tr-xl rounded-bl-xl flex items-center justify-center transition-transform group-hover:rotate-3"
+            >
+              <span class="text-white font-serif font-bold text-lg">A</span>
+            </div>
+            <span
+              class="font-serif text-2xl font-semibold tracking-tight text-charcoal-900"
+              >Asira.</span
+            >
+          </a>
+
+          <!-- Desktop Menu -->
+          <div class="hidden md:flex items-center space-x-8">
+            <a
+              href="#solusi"
+              onclick="showPage('home')"
+              class="text-sm font-medium text-stone-500 hover:text-gold-600 transition-colors"
+              >Solusi</a
+            >
+            <a
+              href="#fitur"
+              onclick="showPage('home')"
+              class="text-sm font-medium text-stone-500 hover:text-gold-600 transition-colors"
+              >Fitur</a
+            >
+            <a
+              href="#cara-kerja"
+              onclick="showPage('home')"
+              class="text-sm font-medium text-stone-500 hover:text-gold-600 transition-colors"
+              >Cara Kerja</a
+            >
+            <a
+              href="#harga"
+              onclick="showPage('home')"
+              class="text-sm font-medium text-stone-500 hover:text-gold-600 transition-colors"
+              >Harga</a
+            >
+            <a
+              href="#testimoni"
+              class="text-sm font-medium text-stone-500 hover:text-gold-600 transition-colors"
+              >Testimoni</a
+            >
+          </div>
+
+          <!-- CTA Buttons -->
+          <div class="hidden md:flex items-center space-x-4">
+            <button
+              onclick="showPage('login')"
+              class="text-sm font-medium text-charcoal-900 hover:text-gold-600 transition-colors"
+            >
+              Masuk
+            </button>
+            <button
+              onclick="showPage('register')"
+              class="px-6 py-2.5 bg-gold-500 text-white text-sm font-medium rounded-lg hover:bg-gold-600 transition-all shadow-lg shadow-gold-500/20"
+            >
+              Coba Gratis
+            </button>
+          </div>
+
+          <!-- Mobile menu button -->
+          <div class="md:hidden flex items-center">
+            <button
+              onclick="toggleMobileMenu()"
+              class="text-charcoal-900 hover:text-gold-500 focus:outline-none"
+            >
+              <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Menu Dropdown -->
+      <div
+        id="mobile-menu"
+        class="hidden-section md:hidden bg-white border-t border-stone-100 absolute w-full shadow-xl"
+      >
+        <div class="px-4 pt-2 pb-6 space-y-1">
+          <a
+            href="#solusi"
+            onclick="closeMobileMenu(); showPage('home')"
+            class="block px-3 py-3 text-base font-medium text-stone-500 hover:text-gold-600 hover:bg-cream-50 rounded-md"
+            >Solusi</a
+          >
+          <a
+            href="#fitur"
+            onclick="closeMobileMenu(); showPage('home')"
+            class="block px-3 py-3 text-base font-medium text-stone-500 hover:text-gold-600 hover:bg-cream-50 rounded-md"
+            >Fitur</a
+          >
+          <a
+            href="#harga"
+            onclick="closeMobileMenu(); showPage('home')"
+            class="block px-3 py-3 text-base font-medium text-stone-500 hover:text-gold-600 hover:bg-cream-50 rounded-md"
+            >Harga</a
+          >
+          <div class="border-t border-stone-100 my-2 pt-2">
+            <button
+              onclick="closeMobileMenu(); showPage('login')"
+              class="block w-full text-left px-3 py-3 text-base font-medium text-charcoal-900 hover:bg-cream-50 rounded-md"
+            >
+              Masuk
+            </button>
+            <button
+              onclick="closeMobileMenu(); showPage('register')"
+              class="block w-full text-left px-3 py-3 text-base font-bold text-gold-600 hover:bg-cream-50 rounded-md"
+            >
+              Coba Gratis
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- MAIN CONTENT: HOME -->
+    <main id="view-home" class="block w-full">
+      <!-- Hero Section -->
+      <section class="relative pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden">
+        <!-- Background Decor -->
+        <div
+          class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 bg-gold-400/10 rounded-full blur-3xl pointer-events-none"
+        ></div>
+        <div
+          class="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 bg-stone-500/5 rounded-full blur-3xl pointer-events-none"
+        ></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div
+            class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-8 items-center"
+          >
+            <!-- Text Content -->
+            <div class="max-w-2xl fade-in-up">
+              <div
+                class="inline-flex items-center px-3 py-1 rounded-full border border-gold-500/30 bg-gold-500/5 mb-6"
+              >
+                <span class="w-2 h-2 rounded-full bg-gold-500 mr-2"></span>
+                <span
+                  class="text-xs font-semibold text-gold-600 uppercase tracking-wide"
+                  >The New Standard for WOs</span
+                >
+              </div>
+              <h1
+                class="text-4xl md:text-5xl lg:text-6xl font-serif font-medium leading-tight text-charcoal-900 mb-6"
+              >
+                Sistem Operasi Cerdas untuk
+                <span class="italic text-gold-500">Pernikahan</span> Kelas
+                Dunia.
+              </h1>
+              <p class="text-lg text-stone-500 mb-8 leading-relaxed font-light">
+                Tinggalkan kertas rundown dan HT yang berisik. Asira menyatukan
+                manajemen tamu, sinkronisasi crew, dan live experience dalam
+                satu ekosistem digital yang elegan.
+              </p>
+              <div class="flex flex-col sm:flex-row gap-4 mb-8">
+                <button
+                  onclick="showPage('register')"
+                  class="flex items-center justify-center px-8 py-3.5 bg-charcoal-900 text-white text-sm font-medium rounded-lg hover:bg-gray-800 transition-all shadow-xl"
+                >
+                  Mulai Kelola Event
+                </button>
+                <a
+                  href="#solusi"
+                  class="flex items-center justify-center px-8 py-3.5 bg-white border border-stone-200 text-charcoal-900 text-sm font-medium rounded-lg hover:border-gold-500 hover:text-gold-600 transition-all group"
+                >
+                  <i
+                    data-lucide="play-circle"
+                    class="w-4 h-4 mr-2 text-gold-500 group-hover:scale-110 transition-transform"
+                  ></i>
+                  Lihat Demo Live
+                </a>
+              </div>
+              <!-- Social Proof -->
+              <div class="border-t border-stone-200 pt-6">
+                <p class="text-xs text-stone-400 font-medium mb-4">
+                  DIPERCAYA OLEH 50+ WEDDING ORGANIZER ELITE
+                </p>
+                <div
+                  class="flex items-center gap-6 opacity-40 grayscale hover:grayscale-0 transition-all duration-500"
+                >
+                  <span class="font-serif font-bold text-xl">Bridestory</span>
+                  <span class="font-sans font-bold text-lg tracking-widest"
+                    >HITCHED</span
+                  >
+                  <span class="font-serif italic text-lg">VogueEvents</span>
+                  <span class="font-sans font-bold text-lg">LUXE.</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Visual Content (Mockups) -->
+            <div class="relative fade-in-up delay-200 lg:ml-auto">
+              <div class="relative w-full max-w-[550px] mx-auto">
+                <!-- Laptop Mockup -->
+                <div
+                  class="relative z-10 bg-white rounded-xl device-shadow border border-stone-100 overflow-hidden aspect-[16/10]"
+                >
+                  <div
+                    class="h-6 bg-gray-50 border-b border-gray-100 flex items-center px-3 gap-1.5"
+                  >
+                    <div class="w-2.5 h-2.5 rounded-full bg-red-400"></div>
+                    <div class="w-2.5 h-2.5 rounded-full bg-yellow-400"></div>
+                    <div class="w-2.5 h-2.5 rounded-full bg-green-400"></div>
+                  </div>
+                  <div class="p-6 grid grid-cols-12 gap-4 h-full bg-slate-50">
+                    <div class="col-span-2 hidden sm:block">
+                      <div class="h-8 w-8 bg-charcoal-900 rounded mb-6"></div>
+                      <div class="space-y-3">
+                        <div class="h-2 w-full bg-gray-200 rounded"></div>
+                        <div class="h-2 w-3/4 bg-gray-200 rounded"></div>
+                        <div class="h-2 w-full bg-gray-200 rounded"></div>
+                      </div>
+                    </div>
+                    <div class="col-span-12 sm:col-span-10">
+                      <div class="flex justify-between items-end mb-6">
+                        <div>
+                          <div class="h-4 w-32 bg-gray-300 rounded mb-2"></div>
+                          <div class="h-8 w-48 bg-charcoal-900 rounded"></div>
+                        </div>
+                        <div class="h-8 w-24 bg-gold-500 rounded"></div>
+                      </div>
+                      <div class="grid grid-cols-3 gap-4 mb-6">
+                        <div
+                          class="bg-white p-3 rounded-lg shadow-sm border border-gray-100 h-24"
+                        ></div>
+                        <div
+                          class="bg-white p-3 rounded-lg shadow-sm border border-gray-100 h-24"
+                        ></div>
+                        <div
+                          class="bg-white p-3 rounded-lg shadow-sm border border-gray-100 h-24"
+                        ></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <!-- Phone Mockup -->
+                <div
+                  class="absolute -right-4 -bottom-10 md:-right-8 md:-bottom-12 w-32 md:w-40 bg-charcoal-900 rounded-[2rem] border-[4px] border-charcoal-800 shadow-2xl z-20 overflow-hidden transform rotate-[-5deg] hover:rotate-0 transition-transform duration-500"
+                >
+                  <div
+                    class="absolute top-0 inset-x-0 h-4 bg-charcoal-800 z-30 rounded-b-lg w-16 mx-auto"
+                  ></div>
+                  <div
+                    class="h-[280px] md:h-[320px] bg-white pt-6 px-3 relative"
+                  >
+                    <div class="flex justify-between items-center mb-4">
+                      <div class="w-4 h-4 text-charcoal-900">
+                        <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                      </div>
+                      <div
+                        class="text-[10px] font-bold tracking-widest uppercase"
+                      >
+                        Scanner
+                      </div>
+                      <div class="w-4 h-4"></div>
+                    </div>
+                    <div
+                      class="bg-gray-100 rounded-lg aspect-square mb-4 flex items-center justify-center relative overflow-hidden"
+                    >
+                      <div
+                        class="absolute inset-2 border-2 border-gold-500 rounded-lg opacity-50"
+                      ></div>
+                      <i
+                        data-lucide="scan-line"
+                        class="w-8 h-8 text-gold-500 animate-pulse"
+                      ></i>
+                    </div>
+                    <div class="text-center">
+                      <div class="text-xs font-bold text-gray-900">
+                        Scan Undangan
+                      </div>
+                    </div>
+                    <div
+                      class="absolute bottom-4 left-3 right-3 bg-green-500 text-white p-2 rounded-md shadow-lg flex items-center gap-2"
+                    >
+                      <div
+                        class="w-4 h-4 bg-white/20 rounded-full flex items-center justify-center text-[8px]"
+                      >
+                        ✓
+                      </div>
+                      <div class="text-[8px] font-semibold">VIP Checked-in</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION: Problem vs Solution -->
+      <section id="solusi" class="py-24 bg-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-3xl mx-auto mb-16">
+            <span
+              class="text-gold-500 font-semibold tracking-wider text-sm uppercase"
+              >Solusi Cerdas</span
+            >
+            <h2
+              class="text-3xl md:text-4xl font-serif text-charcoal-900 mt-2 mb-4"
+            >
+              Mengapa WO Top Beralih ke Asira?
+            </h2>
+            <p class="text-stone-500">
+              Lupakan drama teknis di hari H. Fokus pada kebahagiaan klien.
+            </p>
+          </div>
+
+          <div
+            class="grid grid-cols-1 lg:grid-cols-2 gap-0 lg:gap-8 overflow-hidden rounded-3xl shadow-2xl border border-stone-100"
+          >
+            <!-- The Old Way (Left) -->
+            <div
+              class="bg-stone-50 p-10 lg:p-14 relative overflow-hidden group"
+            >
+              <div
+                class="absolute top-0 right-0 p-4 opacity-10 text-charcoal-900"
+              >
+                <i data-lucide="x-circle" class="w-32 h-32"></i>
+              </div>
+              <h3
+                class="text-xl font-serif font-bold text-charcoal-800 mb-8 flex items-center gap-2"
+              >
+                <span
+                  class="w-8 h-8 rounded-full bg-red-100 text-red-600 flex items-center justify-center text-sm"
+                  ><i data-lucide="x" class="w-4 h-4"></i
+                ></span>
+                Cara Lama
+              </h3>
+              <ul class="space-y-6">
+                <li
+                  class="flex items-start gap-4 text-stone-500 group-hover:text-charcoal-800 transition-colors"
+                >
+                  <i
+                    data-lucide="alert-circle"
+                    class="w-6 h-6 text-stone-400 mt-0.5"
+                  ></i>
+                  <div>
+                    <strong class="block text-charcoal-900 mb-1"
+                      >Chaos HT & Teriakan</strong
+                    >
+                    <span
+                      >Koordinasi panik saat VIP datang tak terduga. Suasana
+                      jadi berisik.</span
+                    >
+                  </div>
+                </li>
+                <li
+                  class="flex items-start gap-4 text-stone-500 group-hover:text-charcoal-800 transition-colors"
+                >
+                  <i
+                    data-lucide="users"
+                    class="w-6 h-6 text-stone-400 mt-0.5"
+                  ></i>
+                  <div>
+                    <strong class="block text-charcoal-900 mb-1"
+                      >Antrean Panjang</strong
+                    >
+                    <span
+                      >Buku tamu manual lambat, tamu menumpuk di meja
+                      resepsionis.</span
+                    >
+                  </div>
+                </li>
+              </ul>
+            </div>
+
+            <!-- The Asira Way (Right) -->
+            <div
+              class="bg-gradient-to-br from-cream-50 to-white p-10 lg:p-14 relative border-t lg:border-t-0 lg:border-l border-gold-500/10"
+            >
+              <div class="absolute top-0 right-0 p-4 opacity-10 text-gold-500">
+                <i data-lucide="check-circle-2" class="w-32 h-32"></i>
+              </div>
+              <h3
+                class="text-xl font-serif font-bold text-charcoal-900 mb-8 flex items-center gap-2"
+              >
+                <span
+                  class="w-8 h-8 rounded-full bg-gold-500 text-white flex items-center justify-center text-sm"
+                  ><i data-lucide="check" class="w-4 h-4"></i
+                ></span>
+                Dengan Asira
+              </h3>
+              <ul class="space-y-6">
+                <li class="flex items-start gap-4">
+                  <div class="p-2 bg-gold-100 rounded-lg text-gold-600">
+                    <i data-lucide="vibrate" class="w-5 h-5"></i>
+                  </div>
+                  <div>
+                    <strong class="block text-charcoal-900 mb-1"
+                      >Silent Notification</strong
+                    >
+                    <span class="text-stone-500"
+                      >Getaran halus di HP crew saat VIP di-scan di pintu depan.
+                      Elegan & Tenang.</span
+                    >
+                  </div>
+                </li>
+                <li class="flex items-start gap-4">
+                  <div class="p-2 bg-gold-100 rounded-lg text-gold-600">
+                    <i data-lucide="qr-code" class="w-5 h-5"></i>
+                  </div>
+                  <div>
+                    <strong class="block text-charcoal-900 mb-1"
+                      >3-Second Check-in</strong
+                    >
+                    <span class="text-stone-500"
+                      >Scan QR code, auto-assign nomor meja. Tamu masuk tanpa
+                      menunggu.</span
+                    >
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION: Features (Bento Grid) -->
+      <section id="fitur" class="py-24 bg-cream-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="mb-12">
+            <h2 class="text-3xl md:text-4xl font-serif text-charcoal-900">
+              Fitur Premium
+            </h2>
+            <p class="text-stone-500 mt-2">
+              Teknologi canggih yang dikemas dalam antarmuka yang indah.
+            </p>
+          </div>
+
+          <!-- Bento Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-[300px]">
+            <!-- Feature 1: Large Span -->
+            <div
+              class="md:col-span-2 rounded-3xl bg-white border border-stone-100 p-8 relative overflow-hidden hover:shadow-xl transition-shadow duration-300 group"
+            >
+              <div class="relative z-10 max-w-sm">
+                <div
+                  class="w-12 h-12 bg-charcoal-900 rounded-2xl flex items-center justify-center text-white mb-6"
+                >
+                  <i data-lucide="layout-dashboard" class="w-6 h-6"></i>
+                </div>
+                <h3
+                  class="text-2xl font-serif font-bold text-charcoal-900 mb-3"
+                >
+                  Orchestrator Mode
+                </h3>
+                <p class="text-stone-500">
+                  Pantau rundown real-time. Jika satu segmen molor, sistem
+                  otomatis menghitung ulang estimasi waktu sesi berikutnya agar
+                  MC bisa menyesuaikan.
+                </p>
+              </div>
+              <div
+                class="absolute right-0 bottom-0 w-1/2 h-3/4 bg-stone-50 rounded-tl-3xl border-t border-l border-stone-100 p-4 transition-transform group-hover:translate-y-2"
+              >
+                <div class="space-y-3 opacity-60">
+                  <div
+                    class="flex items-center justify-between p-3 bg-white rounded-xl shadow-sm"
+                  >
+                    <span class="text-xs font-bold text-red-500"
+                      >Terlambat 5m</span
+                    >
+                    <span class="text-xs text-gray-400">Prosesi Masuk</span>
+                  </div>
+                  <div
+                    class="flex items-center justify-between p-3 bg-white rounded-xl shadow-sm border border-gold-200"
+                  >
+                    <span class="text-xs font-bold text-gold-600"
+                      >Sedang Berjalan</span
+                    >
+                    <span class="text-xs text-gray-400">Sambutan</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Feature 2: VIP Radar -->
+            <div
+              class="rounded-3xl bg-charcoal-900 text-white p-8 relative overflow-hidden hover:shadow-xl transition-shadow duration-300"
+            >
+              <div class="relative z-10">
+                <div
+                  class="w-12 h-12 bg-white/10 rounded-2xl flex items-center justify-center text-gold-400 mb-6 backdrop-blur-sm"
+                >
+                  <i data-lucide="radar" class="w-6 h-6"></i>
+                </div>
+                <h3 class="text-xl font-serif font-bold mb-3">VIP Radar</h3>
+                <p class="text-stone-400 text-sm leading-relaxed">
+                  Crew "Shadow" tahu posisi orang tua & VIP tanpa perlu bertanya
+                  via HT.
+                </p>
+              </div>
+              <div
+                class="absolute -right-10 -bottom-10 w-40 h-40 bg-gold-500/20 rounded-full blur-3xl"
+              ></div>
+            </div>
+
+            <!-- Feature 3: Engagement Wall -->
+            <div
+              class="rounded-3xl bg-white border border-stone-100 p-8 relative overflow-hidden hover:shadow-xl transition-shadow duration-300"
+            >
+              <div
+                class="w-12 h-12 bg-gold-100 rounded-2xl flex items-center justify-center text-gold-600 mb-6"
+              >
+                <i data-lucide="image" class="w-6 h-6"></i>
+              </div>
+              <h3 class="text-xl font-serif font-bold text-charcoal-900 mb-3">
+                Live Wall
+              </h3>
+              <p class="text-stone-500 text-sm">
+                Foto tamu langsung muncul di layar LED venue dengan filter
+                estetik instan.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION: How It Works -->
+      <section id="cara-kerja" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h2 class="text-3xl md:text-4xl font-serif text-charcoal-900 mb-16">
+            Mulai dalam 3 Langkah
+          </h2>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
+            <div
+              class="hidden md:block absolute top-12 left-0 w-full h-0.5 bg-stone-100 -z-10"
+            ></div>
+            <!-- Steps -->
+            <div class="relative bg-white p-4">
+              <div
+                class="w-24 h-24 mx-auto bg-cream-50 rounded-full border border-stone-100 flex items-center justify-center text-3xl font-serif font-bold text-gold-500 mb-6 shadow-sm"
+              >
+                1
+              </div>
+              <h3 class="text-lg font-bold text-charcoal-900 mb-2">
+                Setup Event
+              </h3>
+              <p class="text-sm text-stone-500">
+                Import daftar tamu dari Excel dan kirim undangan QR via WhatsApp
+                otomatis.
+              </p>
+            </div>
+            <div class="relative bg-white p-4">
+              <div
+                class="w-24 h-24 mx-auto bg-cream-50 rounded-full border border-stone-100 flex items-center justify-center text-3xl font-serif font-bold text-gold-500 mb-6 shadow-sm"
+              >
+                2
+              </div>
+              <h3 class="text-lg font-bold text-charcoal-900 mb-2">
+                Check-in Tamu
+              </h3>
+              <p class="text-sm text-stone-500">
+                Crew scan QR di pintu. Tamu VIP terdeteksi, usher langsung
+                mengantar ke meja.
+              </p>
+            </div>
+            <div class="relative bg-white p-4">
+              <div
+                class="w-24 h-24 mx-auto bg-cream-50 rounded-full border border-stone-100 flex items-center justify-center text-3xl font-serif font-bold text-gold-500 mb-6 shadow-sm"
+              >
+                3
+              </div>
+              <h3 class="text-lg font-bold text-charcoal-900 mb-2">
+                Analisa Data
+              </h3>
+              <p class="text-sm text-stone-500">
+                Download laporan kehadiran, rekap angpao/kado, dan statistik
+                durasi acara.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION: Pricing -->
+      <section id="harga" class="py-24 bg-cream-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-2xl mx-auto mb-16">
+            <h2 class="text-3xl md:text-4xl font-serif text-charcoal-900 mb-4">
+              Investasi Terbaik untuk Bisnis WO
+            </h2>
+            <p class="text-stone-500">
+              Pilih paket yang sesuai dengan skala bisnis Anda.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
+            <!-- Starter -->
+            <div
+              class="p-8 bg-white rounded-2xl border border-stone-100 hover-lift"
+            >
+              <h3 class="text-lg font-medium text-stone-500 mb-2">Starter</h3>
+              <div class="flex items-baseline gap-1 mb-6">
+                <span class="text-3xl font-serif font-bold text-charcoal-900"
+                  >Rp 0</span
+                >
+                <span class="text-sm text-stone-400">/bulan</span>
+              </div>
+              <ul class="space-y-3 mb-8 text-sm text-charcoal-800">
+                <li class="flex gap-3">
+                  <i data-lucide="check" class="w-4 h-4 text-green-500"></i> 1
+                  Event Aktif
+                </li>
+                <li class="flex gap-3">
+                  <i data-lucide="check" class="w-4 h-4 text-green-500"></i>
+                  Basic QR Check-in
+                </li>
+              </ul>
+              <button
+                onclick="showPage('register')"
+                class="block w-full py-3 text-center rounded-lg border border-charcoal-900 text-charcoal-900 font-medium hover:bg-gray-50 transition-colors"
+              >
+                Daftar Gratis
+              </button>
+            </div>
+
+            <!-- Pro -->
+            <div
+              class="p-8 bg-charcoal-900 rounded-2xl border-2 border-gold-500 relative transform md:-translate-y-4 shadow-2xl z-10"
+            >
+              <div
+                class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 px-4 py-1 bg-gold-500 text-white text-xs font-bold rounded-full uppercase tracking-wider"
+              >
+                Paling Laris
+              </div>
+              <h3 class="text-lg font-medium text-gold-400 mb-2">
+                Professional
+              </h3>
+              <div class="flex items-baseline gap-1 mb-6">
+                <span class="text-4xl font-serif font-bold text-white"
+                  >499rb</span
+                >
+                <span class="text-sm text-stone-400">/bulan</span>
+              </div>
+              <ul class="space-y-3 mb-8 text-sm text-gray-200">
+                <li class="flex gap-3">
+                  <i data-lucide="check" class="w-4 h-4 text-gold-500"></i>
+                  <strong>Unlimited Events</strong>
+                </li>
+                <li class="flex gap-3">
+                  <i data-lucide="check" class="w-4 h-4 text-gold-500"></i> 10
+                  Akun Crew
+                </li>
+                <li class="flex gap-3">
+                  <i data-lucide="check" class="w-4 h-4 text-gold-500"></i>
+                  Fitur VIP Radar
+                </li>
+              </ul>
+              <button
+                onclick="showPage('register')"
+                class="block w-full py-3 text-center rounded-lg bg-gold-500 text-white font-medium hover:bg-gold-600 transition-colors shadow-lg shadow-gold-500/30"
+              >
+                Mulai Trial 14 Hari
+              </button>
+            </div>
+
+            <!-- Enterprise -->
+            <div
+              class="p-8 bg-white rounded-2xl border border-stone-100 hover-lift"
+            >
+              <h3 class="text-lg font-medium text-stone-500 mb-2">
+                Enterprise
+              </h3>
+              <div class="flex items-baseline gap-1 mb-6">
+                <span class="text-3xl font-serif font-bold text-charcoal-900"
+                  >Custom</span
+                >
+              </div>
+              <ul class="space-y-3 mb-8 text-sm text-charcoal-800">
+                <li class="flex gap-3">
+                  <i data-lucide="check" class="w-4 h-4 text-green-500"></i>
+                  Integrasi API Venue
+                </li>
+                <li class="flex gap-3">
+                  <i data-lucide="check" class="w-4 h-4 text-green-500"></i>
+                  Custom Domain
+                </li>
+              </ul>
+              <button
+                class="block w-full py-3 text-center rounded-lg border border-charcoal-900 text-charcoal-900 font-medium hover:bg-gray-50 transition-colors"
+              >
+                Hubungi Sales
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="testimoni" class="py-24 bg-white border-t border-stone-100">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+          <i
+            data-lucide="quote"
+            class="w-12 h-12 text-gold-500/20 mx-auto mb-8 fill-current"
+          ></i>
+          <h2
+            class="text-2xl md:text-4xl font-serif italic text-charcoal-900 leading-relaxed mb-8"
+          >
+            "Dulu tim kami stress setiap resepsi >1000 pax. Sejak pakai Asira,
+            flow tamu sangat cair dan klien memuji profesionalisme kami karena
+            terlihat 'high-tech' tapi tetap sopan."
+          </h2>
+          <div class="flex items-center justify-center gap-4">
+            <div class="w-12 h-12 rounded-full bg-stone-200 overflow-hidden">
+              <img
+                src="https://api.dicebear.com/7.x/avataaars/svg?seed=Sarah"
+                alt="Sarah Wijaya"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <div class="text-left">
+              <div class="font-bold text-charcoal-900">Sarah Wijaya</div>
+              <div class="text-sm text-stone-500">
+                Founder, The Bride Story Planner
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="bg-charcoal-900 text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+            <div class="col-span-1 md:col-span-1">
+              <div class="flex items-center gap-2 mb-6">
+                <div
+                  class="w-6 h-6 bg-gold-500 rounded-tr-lg rounded-bl-lg flex items-center justify-center"
+                >
+                  <span class="text-white font-serif font-bold text-xs">A</span>
+                </div>
+                <span class="font-serif text-xl font-bold">Asira.</span>
+              </div>
+              <p class="text-stone-400 text-sm leading-relaxed">
+                Platform manajemen pernikahan all-in-one untuk Event Organizer
+                modern.
+              </p>
+            </div>
+            <div>
+              <h4
+                class="font-bold mb-4 text-gold-500 text-sm uppercase tracking-wider"
+              >
+                Produk
+              </h4>
+              <ul class="space-y-2 text-stone-400 text-sm">
+                <li><a href="#" class="hover:text-white">Fitur</a></li>
+                <li><a href="#" class="hover:text-white">Harga</a></li>
+              </ul>
+            </div>
+            <div>
+              <h4
+                class="font-bold mb-4 text-gold-500 text-sm uppercase tracking-wider"
+              >
+                Perusahaan
+              </h4>
+              <ul class="space-y-2 text-stone-400 text-sm">
+                <li><a href="#" class="hover:text-white">Tentang Kami</a></li>
+                <li><a href="#" class="hover:text-white">Partner</a></li>
+              </ul>
+            </div>
+            <div>
+              <h4
+                class="font-bold mb-4 text-gold-500 text-sm uppercase tracking-wider"
+              >
+                Legal
+              </h4>
+              <ul class="space-y-2 text-stone-400 text-sm">
+                <li><a href="#" class="hover:text-white">Privacy Policy</a></li>
+                <li>
+                  <a href="#" class="hover:text-white">Terms of Service</a>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div
+            class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-stone-500"
+          >
+            <p>&copy; 2025 Asira Wedding Platform. All rights reserved.</p>
+          </div>
+        </div>
+      </footer>
+    </main>
+
+    <!-- PAGE: LOGIN -->
+    <section
+      id="view-login"
+      class="hidden-section min-h-screen pt-32 pb-20 flex items-center justify-center"
+    >
+      <div class="max-w-md w-full mx-auto px-4">
+        <div
+          class="bg-white rounded-2xl shadow-xl border border-stone-100 p-8 fade-in-up"
+        >
+          <div class="text-center mb-8">
+            <div
+              class="w-12 h-12 bg-gold-500 rounded-tr-xl rounded-bl-xl flex items-center justify-center mx-auto mb-4"
+            >
+              <span class="text-white font-serif font-bold text-xl">A</span>
+            </div>
+            <h2 class="text-2xl font-serif font-bold text-charcoal-900">
+              Selamat Datang Kembali
+            </h2>
+            <p class="text-stone-500 text-sm mt-2">
+              Masuk untuk mengelola event Anda.
+            </p>
+          </div>
+          <form
+            class="space-y-4"
+            onsubmit="event.preventDefault(); showPage('dashboard');"
+          >
+            <div>
+              <label class="block text-sm font-medium text-charcoal-900 mb-1"
+                >Email</label
+              >
+              <input
+                type="email"
+                class="w-full px-4 py-2 border border-stone-200 rounded-lg focus:ring-2 focus:ring-gold-500 focus:border-gold-500 outline-none transition-all"
+                placeholder="nama@wo.com"
+                value="admin@majestic.com"
+              />
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-charcoal-900 mb-1"
+                >Password</label
+              >
+              <input
+                type="password"
+                class="w-full px-4 py-2 border border-stone-200 rounded-lg focus:ring-2 focus:ring-gold-500 focus:border-gold-500 outline-none transition-all"
+                placeholder="••••••••"
+                value="demo123"
+              />
+            </div>
+            <div class="flex justify-between items-center text-sm">
+              <label class="flex items-center text-stone-500">
+                <input
+                  type="checkbox"
+                  class="mr-2 rounded text-gold-500 focus:ring-gold-500"
+                />
+                Ingat saya
+              </label>
+              <a href="#" class="text-gold-600 hover:text-gold-700 font-medium"
+                >Lupa password?</a
+              >
+            </div>
+            <button
+              class="w-full py-3 bg-charcoal-900 text-white font-medium rounded-lg hover:bg-gray-800 transition-colors"
+            >
+              Masuk Dashboard
+            </button>
+          </form>
+          <div class="mt-6 text-center text-sm text-stone-500">
+            Belum punya akun?
+            <button
+              onclick="showPage('register')"
+              class="text-gold-600 font-bold hover:underline"
+            >
+              Daftar Sekarang
+            </button>
+          </div>
+          <div class="mt-8 pt-6 border-t border-stone-100 text-center">
+            <button
+              onclick="showPage('home')"
+              class="text-stone-400 hover:text-charcoal-900 text-sm flex items-center justify-center gap-2 mx-auto"
+            >
+              <i data-lucide="arrow-left" class="w-4 h-4"></i> Kembali ke
+              Beranda
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE: REGISTER -->
+    <section
+      id="view-register"
+      class="hidden-section min-h-screen pt-32 pb-20 flex items-center justify-center"
+    >
+      <div class="max-w-md w-full mx-auto px-4">
+        <div
+          class="bg-white rounded-2xl shadow-xl border border-stone-100 p-8 fade-in-up"
+        >
+          <div class="text-center mb-8">
+            <h2 class="text-2xl font-serif font-bold text-charcoal-900">
+              Mulai Era Baru
+              <span class="text-gold-500 italic">Wedding Organizer</span> Anda
+            </h2>
+            <p class="text-stone-500 text-sm mt-2">
+              Coba gratis 14 hari. Batalkan kapan saja.
+            </p>
+          </div>
+          <form
+            class="space-y-4"
+            onsubmit="event.preventDefault(); showPage('dashboard');"
+          >
+            <div>
+              <label class="block text-sm font-medium text-charcoal-900 mb-1"
+                >Nama Wedding Organizer</label
+              >
+              <input
+                type="text"
+                class="w-full px-4 py-2 border border-stone-200 rounded-lg focus:ring-2 focus:ring-gold-500 focus:border-gold-500 outline-none transition-all"
+                placeholder="Contoh: Majestic Planner"
+              />
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-charcoal-900 mb-1"
+                >Email Bisnis</label
+              >
+              <input
+                type="email"
+                class="w-full px-4 py-2 border border-stone-200 rounded-lg focus:ring-2 focus:ring-gold-500 focus:border-gold-500 outline-none transition-all"
+                placeholder="nama@wo.com"
+              />
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-charcoal-900 mb-1"
+                >Password</label
+              >
+              <input
+                type="password"
+                class="w-full px-4 py-2 border border-stone-200 rounded-lg focus:ring-2 focus:ring-gold-500 focus:border-gold-500 outline-none transition-all"
+                placeholder="Buat password kuat"
+              />
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-charcoal-900 mb-1"
+                >No. WhatsApp</label
+              >
+              <input
+                type="tel"
+                class="w-full px-4 py-2 border border-stone-200 rounded-lg focus:ring-2 focus:ring-gold-500 focus:border-gold-500 outline-none transition-all"
+                placeholder="0812..."
+              />
+            </div>
+            <button
+              class="w-full py-3 bg-gold-500 text-white font-medium rounded-lg hover:bg-gold-600 transition-colors shadow-lg shadow-gold-500/30"
+            >
+              Buat Akun Gratis
+            </button>
+          </form>
+          <div class="mt-6 text-center text-sm text-stone-500">
+            Sudah punya akun?
+            <button
+              onclick="showPage('login')"
+              class="text-gold-600 font-bold hover:underline"
+            >
+              Masuk
+            </button>
+          </div>
+          <div class="mt-8 pt-6 border-t border-stone-100 text-center">
+            <button
+              onclick="showPage('home')"
+              class="text-stone-400 hover:text-charcoal-900 text-sm flex items-center justify-center gap-2 mx-auto"
+            >
+              <i data-lucide="arrow-left" class="w-4 h-4"></i> Kembali ke
+              Beranda
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE: DASHBOARD (Overview) -->
+    <section
+      id="view-dashboard"
+      class="hidden-section h-screen bg-cream-50 flex overflow-hidden"
+    >
+      <!-- Sidebar -->
+      <aside
+        class="w-64 bg-charcoal-900 text-white flex-shrink-0 hidden md:flex flex-col"
+      >
+        <div class="p-6 flex items-center gap-2 border-b border-gray-800">
+          <div
+            class="w-8 h-8 bg-gold-500 rounded-tr-lg rounded-bl-lg flex items-center justify-center"
+          >
+            <span class="text-white font-serif font-bold text-lg">A</span>
+          </div>
+          <span class="font-serif text-xl font-bold">Asira.</span>
+        </div>
+
+        <div class="flex-1 overflow-y-auto py-6 px-3 space-y-1">
+          <a
+            href="#"
+            onclick="showPage('dashboard')"
+            class="flex items-center gap-3 px-3 py-2 bg-gold-500/10 text-gold-400 rounded-lg text-sm font-medium"
+          >
+            <i data-lucide="layout-dashboard" class="w-5 h-5"></i> Dashboard
+          </a>
+          <a
+            href="#"
+            onclick="showPage('guests')"
+            class="flex items-center gap-3 px-3 py-2 text-stone-400 hover:bg-gray-800 hover:text-white rounded-lg text-sm font-medium transition-colors"
+          >
+            <i data-lucide="users" class="w-5 h-5"></i> Guest List
+          </a>
+          <a
+            href="#"
+            onclick="showPage('rundown')"
+            class="flex items-center gap-3 px-3 py-2 text-stone-400 hover:bg-gray-800 hover:text-white rounded-lg text-sm font-medium transition-colors"
+          >
+            <i data-lucide="calendar" class="w-5 h-5"></i> Rundown
+          </a>
+          <a
+            href="#"
+            onclick="showPage('gifts')"
+            class="flex items-center gap-3 px-3 py-2 text-stone-400 hover:bg-gray-800 hover:text-white rounded-lg text-sm font-medium transition-colors"
+          >
+            <i data-lucide="gift" class="w-5 h-5"></i> Gifts & Angpao
+          </a>
+          <a
+            href="#"
+            onclick="showPage('settings')"
+            class="flex items-center gap-3 px-3 py-2 text-stone-400 hover:bg-gray-800 hover:text-white rounded-lg text-sm font-medium transition-colors"
+          >
+            <i data-lucide="settings" class="w-5 h-5"></i> Pengaturan
+          </a>
+        </div>
+
+        <div class="p-4 border-t border-gray-800">
+          <div class="flex items-center gap-3">
+            <div
+              class="w-10 h-10 rounded-full bg-gold-500 flex items-center justify-center font-bold text-charcoal-900"
+            >
+              M
+            </div>
+            <div class="flex-1">
+              <div class="text-sm font-medium text-white">Majestic EO</div>
+              <div class="text-xs text-stone-500">Pro Plan</div>
+            </div>
+          </div>
+          <button
+            onclick="showPage('home')"
+            class="mt-4 w-full flex items-center justify-center gap-2 text-xs text-stone-400 hover:text-white"
+          >
+            <i data-lucide="log-out" class="w-3 h-3"></i> Keluar
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Content Area -->
+      <div class="flex-1 flex flex-col h-screen overflow-hidden">
+        <!-- Top Header (Dashboard) -->
+        <header
+          class="h-16 bg-white border-b border-stone-200 flex items-center justify-between px-6 shadow-sm z-10"
+        >
+          <div class="flex items-center gap-4">
+            <button class="md:hidden text-charcoal-900">
+              <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+            <div>
+              <h1 class="text-lg font-serif font-bold text-charcoal-900">
+                Pernikahan Putra & Putri
+              </h1>
+              <p class="text-xs text-stone-500">
+                Ballroom Hotel Mulia, 12 Okt 2025
+              </p>
+            </div>
+          </div>
+          <div class="flex items-center gap-4">
+            <div
+              class="hidden md:flex items-center gap-2 px-3 py-1 bg-green-50 text-green-700 rounded-full text-xs font-medium border border-green-100"
+            >
+              <span
+                class="w-2 h-2 rounded-full bg-green-500 animate-pulse"
+              ></span>
+              Event Live
+            </div>
+            <button
+              class="relative p-2 text-stone-400 hover:text-gold-600 transition-colors"
+            >
+              <i data-lucide="bell" class="w-5 h-5"></i>
+              <span
+                class="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full"
+              ></span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Scrollable Content -->
+        <div class="flex-1 overflow-y-auto p-6 dash-scroll">
+          <!-- Stats Row -->
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+            <!-- Stat 1 -->
+            <div
+              class="bg-white p-6 rounded-xl border border-stone-100 shadow-sm flex items-center justify-between"
+            >
+              <div>
+                <p class="text-sm text-stone-500 mb-1">Total Tamu Hadir</p>
+                <h3 class="text-3xl font-serif font-bold text-charcoal-900">
+                  852
+                </h3>
+                <p class="text-xs text-green-600 mt-1">↑ 85% dari Undangan</p>
+              </div>
+              <div
+                class="w-12 h-12 bg-cream-50 rounded-full flex items-center justify-center text-gold-500"
+              >
+                <i data-lucide="users" class="w-6 h-6"></i>
+              </div>
+            </div>
+            <!-- Stat 2 -->
+            <div
+              class="bg-white p-6 rounded-xl border border-stone-100 shadow-sm flex items-center justify-between"
+            >
+              <div>
+                <p class="text-sm text-stone-500 mb-1">VIP Check-in</p>
+                <h3 class="text-3xl font-serif font-bold text-charcoal-900">
+                  48
+                </h3>
+                <p class="text-xs text-stone-400 mt-1">Dari 50 VIP List</p>
+              </div>
+              <div
+                class="w-12 h-12 bg-charcoal-900 rounded-full flex items-center justify-center text-white"
+              >
+                <i data-lucide="crown" class="w-6 h-6"></i>
+              </div>
+            </div>
+            <!-- Stat 3 -->
+            <div
+              class="bg-white p-6 rounded-xl border border-stone-100 shadow-sm flex items-center justify-between"
+            >
+              <div>
+                <p class="text-sm text-stone-500 mb-1">Hadiah Fisik</p>
+                <h3 class="text-3xl font-serif font-bold text-charcoal-900">
+                  142
+                </h3>
+                <p class="text-xs text-stone-400 mt-1">Box Kado</p>
+              </div>
+              <div
+                class="w-12 h-12 bg-cream-50 rounded-full flex items-center justify-center text-gold-500"
+              >
+                <i data-lucide="gift" class="w-6 h-6"></i>
+              </div>
+            </div>
+            <!-- Stat 4 -->
+            <div
+              class="bg-white p-6 rounded-xl border border-stone-100 shadow-sm flex items-center justify-between"
+            >
+              <div>
+                <p class="text-sm text-stone-500 mb-1">Durasi Event</p>
+                <h3 class="text-3xl font-serif font-bold text-charcoal-900">
+                  02:15
+                </h3>
+                <p class="text-xs text-red-500 mt-1">Sisa 45 menit</p>
+              </div>
+              <div
+                class="w-12 h-12 bg-cream-50 rounded-full flex items-center justify-center text-gold-500"
+              >
+                <i data-lucide="clock" class="w-6 h-6"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- Main Grid: Recent Check-in & Rundown -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Left Column: Guest Table (Span 2) -->
+            <div
+              class="lg:col-span-2 bg-white rounded-xl border border-stone-100 shadow-sm overflow-hidden"
+            >
+              <div
+                class="p-6 border-b border-stone-100 flex justify-between items-center"
+              >
+                <h3 class="font-serif font-bold text-lg text-charcoal-900">
+                  Live Check-in Feed
+                </h3>
+                <button
+                  class="text-sm text-gold-600 hover:text-gold-700 font-medium"
+                >
+                  Lihat Semua
+                </button>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left text-sm">
+                  <thead class="bg-stone-50 text-stone-500">
+                    <tr>
+                      <th class="px-6 py-3 font-medium">Nama Tamu</th>
+                      <th class="px-6 py-3 font-medium">Kategori</th>
+                      <th class="px-6 py-3 font-medium">Meja</th>
+                      <th class="px-6 py-3 font-medium">Waktu</th>
+                      <th class="px-6 py-3 font-medium">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-stone-100">
+                    <!-- Row 1 -->
+                    <tr class="hover:bg-cream-50/50 transition-colors">
+                      <td class="px-6 py-4 font-medium text-charcoal-900">
+                        Bpk. Hartono & Istri
+                      </td>
+                      <td class="px-6 py-4">
+                        <span
+                          class="px-2 py-1 bg-charcoal-900 text-white text-xs rounded-md"
+                          >VVIP</span
+                        >
+                      </td>
+                      <td class="px-6 py-4 text-stone-500">Meja A1</td>
+                      <td class="px-6 py-4 text-stone-500">19:45</td>
+                      <td class="px-6 py-4">
+                        <span class="text-green-600 flex items-center gap-1"
+                          ><i data-lucide="check-circle-2" class="w-3 h-3"></i>
+                          Hadir</span
+                        >
+                      </td>
+                    </tr>
+                    <!-- Row 2 -->
+                    <tr class="hover:bg-cream-50/50 transition-colors">
+                      <td class="px-6 py-4 font-medium text-charcoal-900">
+                        Sarah Wijaya
+                      </td>
+                      <td class="px-6 py-4">
+                        <span
+                          class="px-2 py-1 bg-gold-100 text-gold-700 text-xs rounded-md"
+                          >VIP</span
+                        >
+                      </td>
+                      <td class="px-6 py-4 text-stone-500">Meja B4</td>
+                      <td class="px-6 py-4 text-stone-500">19:42</td>
+                      <td class="px-6 py-4">
+                        <span class="text-green-600 flex items-center gap-1"
+                          ><i data-lucide="check-circle-2" class="w-3 h-3"></i>
+                          Hadir</span
+                        >
+                      </td>
+                    </tr>
+                    <!-- Row 3 -->
+                    <tr class="hover:bg-cream-50/50 transition-colors">
+                      <td class="px-6 py-4 font-medium text-charcoal-900">
+                        Keluarga Besar Sutrisno
+                      </td>
+                      <td class="px-6 py-4">
+                        <span
+                          class="px-2 py-1 bg-stone-100 text-stone-600 text-xs rounded-md"
+                          >Keluarga</span
+                        >
+                      </td>
+                      <td class="px-6 py-4 text-stone-500">Meja F1-F2</td>
+                      <td class="px-6 py-4 text-stone-500">19:30</td>
+                      <td class="px-6 py-4">
+                        <span class="text-green-600 flex items-center gap-1"
+                          ><i data-lucide="check-circle-2" class="w-3 h-3"></i>
+                          Hadir</span
+                        >
+                      </td>
+                    </tr>
+                    <!-- Row 4 -->
+                    <tr class="hover:bg-cream-50/50 transition-colors">
+                      <td class="px-6 py-4 font-medium text-charcoal-900">
+                        Andi Pratama
+                      </td>
+                      <td class="px-6 py-4">
+                        <span
+                          class="px-2 py-1 bg-stone-100 text-stone-600 text-xs rounded-md"
+                          >Reguler</span
+                        >
+                      </td>
+                      <td class="px-6 py-4 text-stone-500">Standing</td>
+                      <td class="px-6 py-4 text-stone-500">19:28</td>
+                      <td class="px-6 py-4">
+                        <span class="text-green-600 flex items-center gap-1"
+                          ><i data-lucide="check-circle-2" class="w-3 h-3"></i>
+                          Hadir</span
+                        >
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Right Column: Rundown Widget -->
+            <div
+              class="bg-white rounded-xl border border-stone-100 shadow-sm p-6"
+            >
+              <h3 class="font-serif font-bold text-lg text-charcoal-900 mb-6">
+                Active Rundown
+              </h3>
+              <div class="relative pl-4 border-l-2 border-stone-100 space-y-8">
+                <!-- Item 1 (Done) -->
+                <div class="relative">
+                  <span
+                    class="absolute -left-[21px] top-1 w-3 h-3 bg-stone-300 rounded-full ring-4 ring-white"
+                  ></span>
+                  <div class="opacity-50">
+                    <p class="text-xs text-stone-400">18:30 - 19:00</p>
+                    <h4 class="font-bold text-stone-600">
+                      Registrasi & Cocktail
+                    </h4>
+                  </div>
+                </div>
+                <!-- Item 2 (Active) -->
+                <div class="relative">
+                  <span
+                    class="absolute -left-[21px] top-1 w-3 h-3 bg-green-500 rounded-full ring-4 ring-white animate-pulse"
+                  ></span>
+                  <div>
+                    <p class="text-xs text-green-600 font-bold mb-1">
+                      SEKARANG (19:45)
+                    </p>
+                    <h4 class="font-bold text-charcoal-900 text-lg">
+                      Ramah Tamah & Makan Malam
+                    </h4>
+                    <div
+                      class="mt-2 p-3 bg-green-50 border border-green-100 rounded-lg text-xs text-green-800"
+                    >
+                      Live Music: Jazz Band - Song 4
+                    </div>
+                  </div>
+                </div>
+                <!-- Item 3 (Next) -->
+                <div class="relative">
+                  <span
+                    class="absolute -left-[21px] top-1 w-3 h-3 bg-gold-500 rounded-full ring-4 ring-white"
+                  ></span>
+                  <div>
+                    <p class="text-xs text-gold-600 font-bold mb-1">
+                      NEXT (20:15)
+                    </p>
+                    <h4 class="font-bold text-charcoal-900">
+                      Lempar Bunga & Doorprize
+                    </h4>
+                    <p class="text-xs text-stone-500 mt-1">
+                      Siapkan properti bunga di stage.
+                    </p>
+                  </div>
+                </div>
+                <!-- Item 4 -->
+                <div class="relative">
+                  <span
+                    class="absolute -left-[21px] top-1 w-3 h-3 bg-stone-200 rounded-full ring-4 ring-white"
+                  ></span>
+                  <div>
+                    <p class="text-xs text-stone-400">21:00</p>
+                    <h4 class="font-bold text-stone-500">
+                      Penutupan & Foto Keluarga
+                    </h4>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE: GUEST LIST (New!) -->
+    <section
+      id="view-guests"
+      class="hidden-section h-screen bg-cream-50 flex overflow-hidden"
+    >
+      <!-- Sidebar (Duplicated for demo simplicity in single file) -->
+      <aside
+        class="w-64 bg-charcoal-900 text-white flex-shrink-0 hidden md:flex flex-col"
+      >
+        <div class="p-6 flex items-center gap-2 border-b border-gray-800">
+          <div
+            class="w-8 h-8 bg-gold-500 rounded-tr-lg rounded-bl-lg flex items-center justify-center"
+          >
+            <span class="text-white font-serif font-bold text-lg">A</span>
+          </div>
+          <span class="font-serif text-xl font-bold">Asira.</span>
+        </div>
+
+        <div class="flex-1 overflow-y-auto py-6 px-3 space-y-1">
+          <a
+            href="#"
+            onclick="showPage('dashboard')"
+            class="flex items-center gap-3 px-3 py-2 text-stone-400 hover:bg-gray-800 hover:text-white rounded-lg text-sm font-medium transition-colors"
+          >
+            <i data-lucide="layout-dashboard" class="w-5 h-5"></i> Dashboard
+          </a>
+          <a
+            href="#"
+            onclick="showPage('guests')"
+            class="flex items-center gap-3 px-3 py-2 bg-gold-500/10 text-gold-400 rounded-lg text-sm font-medium"
+          >
+            <i data-lucide="users" class="w-5 h-5"></i> Guest List
+          </a>
+          <a
+            href="#"
+            onclick="showPage('rundown')"
+            class="flex items-center gap-3 px-3 py-2 text-stone-400 hover:bg-gray-800 hover:text-white rounded-lg text-sm font-medium transition-colors"
+          >
+            <i data-lucide="calendar" class="w-5 h-5"></i> Rundown
+          </a>
+          <a
+            href="#"
+            onclick="showPage('gifts')"
+            class="flex items-center gap-3 px-3 py-2 text-stone-400 hover:bg-gray-800 hover:text-white rounded-lg text-sm font-medium transition-colors"
+          >
+            <i data-lucide="gift" class="w-5 h-5"></i> Gifts & Angpao
+          </a>
+          <a
+            href="#"
+            onclick="showPage('settings')"
+            class="flex items-center gap-3 px-3 py-2 text-stone-400 hover:bg-gray-800 hover:text-white rounded-lg text-sm font-medium transition-colors"
+          >
+            <i data-lucide="settings" class="w-5 h-5"></i> Pengaturan
+          </a>
+        </div>
+
+        <div class="p-4 border-t border-gray-800">
+          <div class="flex items-center gap-3">
+            <div
+              class="w-10 h-10 rounded-full bg-gold-500 flex items-center justify-center font-bold text-charcoal-900"
+            >
+              M
+            </div>
+            <div class="flex-1">
+              <div class="text-sm font-medium text-white">Majestic EO</div>
+              <div class="text-xs text-stone-500">Pro Plan</div>
+            </div>
+          </div>
+          <button
+            onclick="showPage('home')"
+            class="mt-4 w-full flex items-center justify-center gap-2 text-xs text-stone-400 hover:text-white"
+          >
+            <i data-lucide="log-out" class="w-3 h-3"></i> Keluar
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Content Area -->
+      <div class="flex-1 flex flex-col h-screen overflow-hidden">
+        <!-- Top Header -->
+        <header
+          class="h-16 bg-white border-b border-stone-200 flex items-center justify-between px-6 shadow-sm z-10"
+        >
+          <div class="flex items-center gap-4">
+            <button class="md:hidden text-charcoal-900">
+              <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+            <div>
+              <h1 class="text-lg font-serif font-bold text-charcoal-900">
+                Manajemen Tamu
+              </h1>
+              <p class="text-xs text-stone-500">
+                Total 1,024 Undangan Terdaftar
+              </p>
+            </div>
+          </div>
+          <div class="flex items-center gap-4">
+            <button
+              onclick="document.getElementById('broadcast-modal').classList.remove('hidden')"
+              class="flex items-center gap-2 px-4 py-2 bg-charcoal-900 text-white rounded-lg text-xs font-medium hover:bg-charcoal-800"
+            >
+              <i data-lucide="send" class="w-3 h-3"></i> Broadcast Undangan
+            </button>
+          </div>
+        </header>
+
+        <!-- Guests Content -->
+        <div class="flex-1 overflow-y-auto p-6 dash-scroll">
+          <!-- Toolbar -->
+          <div
+            class="flex flex-col md:flex-row justify-between items-center gap-4 mb-6"
+          >
+            <!-- Search & Filter -->
+            <div class="flex w-full md:w-auto gap-3">
+              <div class="relative flex-1 md:w-64">
+                <i
+                  data-lucide="search"
+                  class="absolute left-3 top-2.5 w-4 h-4 text-stone-400"
+                ></i>
+                <input
+                  type="text"
+                  placeholder="Cari nama atau QR..."
+                  class="w-full pl-9 pr-4 py-2 bg-white border border-stone-200 rounded-lg text-sm focus:outline-none focus:border-gold-500 focus:ring-1 focus:ring-gold-500"
+                />
+              </div>
+              <button
+                class="px-4 py-2 bg-white border border-stone-200 rounded-lg text-sm font-medium text-stone-600 hover:border-gold-500 hover:text-gold-600 flex items-center gap-2"
+              >
+                <i data-lucide="filter" class="w-4 h-4"></i> Filter
+              </button>
+            </div>
+
+            <!-- Actions -->
+            <div class="flex w-full md:w-auto gap-3">
+              <button
+                class="flex-1 md:flex-none px-4 py-2 bg-white border border-gold-500 text-gold-600 rounded-lg text-sm font-medium hover:bg-gold-50 transition-colors flex items-center justify-center gap-2"
+              >
+                <i data-lucide="upload" class="w-4 h-4"></i> Import Excel
+              </button>
+              <button
+                class="flex-1 md:flex-none px-4 py-2 bg-gold-500 text-white rounded-lg text-sm font-medium hover:bg-gold-600 transition-colors flex items-center justify-center gap-2 shadow-lg shadow-gold-500/20"
+              >
+                <i data-lucide="plus" class="w-4 h-4"></i> Tambah Tamu
+              </button>
+            </div>
+          </div>
+
+          <!-- Tabs -->
+          <div class="flex border-b border-stone-200 mb-6 overflow-x-auto">
+            <button
+              class="px-6 py-3 text-sm font-medium text-gold-600 border-b-2 border-gold-500"
+            >
+              Semua Tamu
+            </button>
+            <button
+              class="px-6 py-3 text-sm font-medium text-stone-500 hover:text-charcoal-900 border-b-2 border-transparent hover:border-stone-300"
+            >
+              VIP & VVIP
+            </button>
+            <button
+              class="px-6 py-3 text-sm font-medium text-stone-500 hover:text-charcoal-900 border-b-2 border-transparent hover:border-stone-300"
+            >
+              Keluarga
+            </button>
+            <button
+              class="px-6 py-3 text-sm font-medium text-stone-500 hover:text-charcoal-900 border-b-2 border-transparent hover:border-stone-300"
+            >
+              Belum RSVP
+            </button>
+          </div>
+
+          <!-- Main Table -->
+          <div
+            class="bg-white rounded-xl border border-stone-100 shadow-sm overflow-hidden"
+          >
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-sm">
+                <thead
+                  class="bg-stone-50 text-stone-500 border-b border-stone-100"
+                >
+                  <tr>
+                    <th class="px-6 py-4 w-10">
+                      <input
+                        type="checkbox"
+                        class="rounded text-gold-500 focus:ring-gold-500"
+                      />
+                    </th>
+                    <th class="px-6 py-4 font-medium">Nama Tamu</th>
+                    <th class="px-6 py-4 font-medium">Kategori</th>
+                    <th class="px-6 py-4 font-medium">Undangan & WA</th>
+                    <th class="px-6 py-4 font-medium">RSVP Status</th>
+                    <th class="px-6 py-4 font-medium">Check-in</th>
+                    <th class="px-6 py-4 font-medium text-right">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-stone-100">
+                  <!-- Guest 1 -->
+                  <tr class="hover:bg-cream-50/50 transition-colors group">
+                    <td class="px-6 py-4">
+                      <input
+                        type="checkbox"
+                        class="rounded text-gold-500 focus:ring-gold-500"
+                      />
+                    </td>
+                    <td class="px-6 py-4">
+                      <div class="flex items-center gap-3">
+                        <div
+                          class="w-8 h-8 rounded-full bg-charcoal-900 text-white flex items-center justify-center text-xs font-bold"
+                        >
+                          BH
+                        </div>
+                        <div>
+                          <div class="font-medium text-charcoal-900">
+                            Bpk. Hartono & Istri
+                          </div>
+                          <div class="text-xs text-stone-400">
+                            0812-3456-7890
+                          </div>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="px-6 py-4">
+                      <span
+                        class="px-2 py-1 bg-charcoal-900 text-white text-xs rounded-md"
+                        >VVIP</span
+                      >
+                    </td>
+                    <td class="px-6 py-4">
+                      <div class="flex items-center gap-2">
+                        <span
+                          class="text-xs text-stone-400 font-mono bg-stone-100 px-2 py-1 rounded select-all"
+                          >asira.id/pp?u=vip_01</span
+                        >
+                        <button
+                          onclick="sendWA('Bpk. Hartono', '081234567890', 'asira.id/pp?u=vip_01')"
+                          class="p-1.5 bg-green-100 text-green-700 rounded hover:bg-green-200 transition-colors"
+                          title="Kirim WA Personal"
+                        >
+                          <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        </button>
+                      </div>
+                    </td>
+                    <td class="px-6 py-4">
+                      <span
+                        class="px-2 py-1 bg-green-100 text-green-700 text-xs rounded-full font-medium"
+                        >Going</span
+                      >
+                    </td>
+                    <td class="px-6 py-4 text-green-600 text-xs font-bold">
+                      19:45
+                    </td>
+                    <td class="px-6 py-4 text-right">
+                      <button class="text-stone-400 hover:text-gold-600">
+                        <i data-lucide="more-horizontal" class="w-5 h-5"></i>
+                      </button>
+                    </td>
+                  </tr>
+                  <!-- Guest 2 -->
+                  <tr class="hover:bg-cream-50/50 transition-colors group">
+                    <td class="px-6 py-4">
+                      <input
+                        type="checkbox"
+                        class="rounded text-gold-500 focus:ring-gold-500"
+                      />
+                    </td>
+                    <td class="px-6 py-4">
+                      <div class="flex items-center gap-3">
+                        <div
+                          class="w-8 h-8 rounded-full bg-gold-100 text-gold-600 flex items-center justify-center text-xs font-bold"
+                        >
+                          SW
+                        </div>
+                        <div>
+                          <div class="font-medium text-charcoal-900">
+                            Sarah Wijaya
+                          </div>
+                          <div class="text-xs text-stone-400">
+                            0818-9999-8888
+                          </div>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="px-6 py-4">
+                      <span
+                        class="px-2 py-1 bg-gold-100 text-gold-700 text-xs rounded-md"
+                        >VIP</span
+                      >
+                    </td>
+                    <td class="px-6 py-4">
+                      <div class="flex items-center gap-2">
+                        <span
+                          class="text-xs text-stone-400 font-mono bg-stone-100 px-2 py-1 rounded select-all"
+                          >asira.id/pp?u=vip_02</span
+                        >
+                        <button
+                          onclick="sendWA('Sarah Wijaya', '081899998888', 'asira.id/pp?u=vip_02')"
+                          class="p-1.5 bg-green-100 text-green-700 rounded hover:bg-green-200 transition-colors"
+                        >
+                          <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        </button>
+                      </div>
+                    </td>
+                    <td class="px-6 py-4">
+                      <span
+                        class="px-2 py-1 bg-green-100 text-green-700 text-xs rounded-full font-medium"
+                        >Going</span
+                      >
+                    </td>
+                    <td class="px-6 py-4 text-green-600 text-xs font-bold">
+                      19:42
+                    </td>
+                    <td class="px-6 py-4 text-right">
+                      <button class="text-stone-400 hover:text-gold-600">
+                        <i data-lucide="more-horizontal" class="w-5 h-5"></i>
+                      </button>
+                    </td>
+                  </tr>
+                  <!-- Guest 3 -->
+                  <tr class="hover:bg-cream-50/50 transition-colors group">
+                    <td class="px-6 py-4">
+                      <input
+                        type="checkbox"
+                        class="rounded text-gold-500 focus:ring-gold-500"
+                      />
+                    </td>
+                    <td class="px-6 py-4">
+                      <div class="flex items-center gap-3">
+                        <div
+                          class="w-8 h-8 rounded-full bg-stone-200 text-stone-600 flex items-center justify-center text-xs font-bold"
+                        >
+                          AP
+                        </div>
+                        <div>
+                          <div class="font-medium text-charcoal-900">
+                            Andi Pratama
+                          </div>
+                          <div class="text-xs text-stone-400">
+                            0818-0000-1111
+                          </div>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="px-6 py-4">
+                      <span
+                        class="px-2 py-1 bg-stone-100 text-stone-600 text-xs rounded-md"
+                        >Reguler</span
+                      >
+                    </td>
+                    <td class="px-6 py-4">
+                      <div class="flex items-center gap-2">
+                        <span
+                          class="text-xs text-stone-400 font-mono bg-stone-100 px-2 py-1 rounded select-all"
+                          >asira.id/pp?u=reg_05</span
+                        >
+                        <button
+                          onclick="sendWA('Andi Pratama', '081800001111', 'asira.id/pp?u=reg_05')"
+                          class="p-1.5 bg-green-100 text-green-700 rounded hover:bg-green-200 transition-colors"
+                        >
+                          <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        </button>
+                      </div>
+                    </td>
+                    <td class="px-6 py-4">
+                      <span
+                        class="px-2 py-1 bg-yellow-100 text-yellow-700 text-xs rounded-full font-medium"
+                        >Pending</span
+                      >
+                    </td>
+                    <td class="px-6 py-4 text-stone-300 text-xs">-</td>
+                    <td class="px-6 py-4 text-right">
+                      <button class="text-stone-400 hover:text-gold-600">
+                        <i data-lucide="more-horizontal" class="w-5 h-5"></i>
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <!-- Pagination -->
+            <div
+              class="px-6 py-4 border-t border-stone-100 flex items-center justify-between"
+            >
+              <div class="text-xs text-stone-500">
+                Menampilkan 1-5 dari 1,024 data
+              </div>
+              <div class="flex gap-2">
+                <button
+                  class="px-3 py-1 border border-stone-200 rounded-md text-xs text-stone-500 hover:bg-stone-50"
+                >
+                  Previous
+                </button>
+                <button
+                  class="px-3 py-1 bg-gold-500 text-white rounded-md text-xs font-medium"
+                >
+                  1
+                </button>
+                <button
+                  class="px-3 py-1 border border-stone-200 rounded-md text-xs text-stone-500 hover:bg-stone-50"
+                >
+                  2
+                </button>
+                <button
+                  class="px-3 py-1 border border-stone-200 rounded-md text-xs text-stone-500 hover:bg-stone-50"
+                >
+                  3
+                </button>
+                <button
+                  class="px-3 py-1 border border-stone-200 rounded-md text-xs text-stone-500 hover:bg-stone-50"
+                >
+                  Next
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Broadcast Modal (Simulasi) -->
+      <div
+        id="broadcast-modal"
+        class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center backdrop-blur-sm"
+      >
+        <div class="bg-white w-full max-w-md rounded-2xl p-6 shadow-2xl">
+          <div class="flex justify-between items-center mb-4">
+            <h3 class="text-lg font-bold text-charcoal-900">
+              Broadcast Undangan
+            </h3>
+            <button
+              onclick="document.getElementById('broadcast-modal').classList.add('hidden')"
+              class="text-stone-400 hover:text-charcoal-900"
+            >
+              <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+          </div>
+          <div class="space-y-4">
+            <div
+              class="p-4 bg-yellow-50 text-yellow-800 text-xs rounded-lg border border-yellow-200"
+            >
+              <i data-lucide="alert-triangle" class="w-4 h-4 inline mr-1"></i>
+              Perhatian: Mengirim pesan massal via API berbayar. Pastikan saldo
+              kuota WhatsApp API Anda mencukupi.
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-stone-500 mb-1"
+                >Target Penerima</label
+              >
+              <select
+                class="w-full px-3 py-2 border border-stone-200 rounded-lg text-sm bg-white"
+              >
+                <option>Semua Tamu (1,024)</option>
+                <option>Hanya VIP & VVIP (50)</option>
+                <option>Belum RSVP (245)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-stone-500 mb-1"
+                >Template Pesan</label
+              >
+              <textarea
+                class="w-full px-3 py-2 border border-stone-200 rounded-lg text-sm bg-stone-50 h-24"
+                readonly
+              >
+Kepada Yth. {nama_tamu},
+
+Kami mengundang Anda untuk hadir di pernikahan Putra & Putri. Mohon konfirmasi kehadiran melalui link berikut:
+{link_undangan}
+
+Terima kasih.</textarea
+              >
+            </div>
+            <button
+              onclick="alert('Simulasi: Pesan sedang dikirim ke antrean server...'); document.getElementById('broadcast-modal').classList.add('hidden');"
+              class="w-full py-3 bg-green-600 text-white font-bold rounded-lg hover:bg-green-700 flex items-center justify-center gap-2"
+            >
+              <i data-lucide="send" class="w-4 h-4"></i> Kirim Massal Sekarang
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE: RUNDOWN -->
+    <section
+      id="view-rundown"
+      class="hidden-section h-screen bg-cream-50 flex overflow-hidden"
+    >
+      <!-- Sidebar -->
+      <aside
+        class="w-64 bg-charcoal-900 text-white flex-shrink-0 hidden md:flex flex-col"
+      >
+        <div class="p-6 flex items-center gap-2 border-b border-gray-800">
+          <div
+            class="w-8 h-8 bg-gold-500 rounded-tr-lg rounded-bl-lg flex items-center justify-center"
+          >
+            <span class="text-white font-serif font-bold text-lg">A</span>
+          </div>
+          <span class="font-serif text-xl font-bold">Asira.</span>
+        </div>
+
+        <div class="flex-1 overflow-y-auto py-6 px-3 space-y-1">
+          <a
+            href="#"
+            onclick="showPage('dashboard')"
+            class="flex items-center gap-3 px-3 py-2 text-stone-400 hover:bg-gray-800 hover:text-white rounded-lg text-sm font-medium transition-colors"
+          >
+            <i data-lucide="layout-dashboard" class="w-5 h-5"></i> Dashboard
+          </a>
+          <a
+            href="#"
+            onclick="showPage('guests')"
+            class="flex items-center gap-3 px-3 py-2 text-stone-400 hover:bg-gray-800 hover:text-white rounded-lg text-sm font-medium transition-colors"
+          >
+            <i data-lucide="users" class="w-5 h-5"></i> Guest List
+          </a>
+          <a
+            href="#"
+            onclick="showPage('rundown')"
+            class="flex items-center gap-3 px-3 py-2 bg-gold-500/10 text-gold-400 rounded-lg text-sm font-medium"
+          >
+            <i data-lucide="calendar" class="w-5 h-5"></i> Rundown
+          </a>
+          <a
+            href="#"
+            onclick="showPage('gifts')"
+            class="flex items-center gap-3 px-3 py-2 text-stone-400 hover:bg-gray-800 hover:text-white rounded-lg text-sm font-medium transition-colors"
+          >
+            <i data-lucide="gift" class="w-5 h-5"></i> Gifts & Angpao
+          </a>
+          <a
+            href="#"
+            onclick="showPage('settings')"
+            class="flex items-center gap-3 px-3 py-2 text-stone-400 hover:bg-gray-800 hover:text-white rounded-lg text-sm font-medium transition-colors"
+          >
+            <i data-lucide="settings" class="w-5 h-5"></i> Pengaturan
+          </a>
+        </div>
+
+        <div class="p-4 border-t border-gray-800">
+          <div class="flex items-center gap-3">
+            <div
+              class="w-10 h-10 rounded-full bg-gold-500 flex items-center justify-center font-bold text-charcoal-900"
+            >
+              M
+            </div>
+            <div class="flex-1">
+              <div class="text-sm font-medium text-white">Majestic EO</div>
+              <div class="text-xs text-stone-500">Pro Plan</div>
+            </div>
+          </div>
+          <button
+            onclick="showPage('home')"
+            class="mt-4 w-full flex items-center justify-center gap-2 text-xs text-stone-400 hover:text-white"
+          >
+            <i data-lucide="log-out" class="w-3 h-3"></i> Keluar
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Content Area -->
+      <div class="flex-1 flex flex-col h-screen overflow-hidden">
+        <!-- Top Header -->
+        <header
+          class="h-16 bg-white border-b border-stone-200 flex items-center justify-between px-6 shadow-sm z-10"
+        >
+          <div class="flex items-center gap-4">
+            <button class="md:hidden text-charcoal-900">
+              <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+            <div>
+              <h1 class="text-lg font-serif font-bold text-charcoal-900">
+                Atur Rundown Acara
+              </h1>
+              <p class="text-xs text-stone-500">Orchestrator Mode: Active</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-4">
+            <div
+              class="hidden md:flex items-center gap-2 px-3 py-1 bg-green-50 text-green-700 rounded-full text-xs font-medium border border-green-100"
+            >
+              <span
+                class="w-2 h-2 rounded-full bg-green-500 animate-pulse"
+              ></span>
+              Event Live
+            </div>
+            <button
+              class="flex items-center gap-2 px-4 py-2 bg-charcoal-900 text-white rounded-lg text-xs font-medium hover:bg-charcoal-800"
+            >
+              <i data-lucide="share-2" class="w-3 h-3"></i> Share Link
+            </button>
+          </div>
+        </header>
+
+        <!-- Rundown Content -->
+        <div class="flex-1 overflow-y-auto p-6 dash-scroll">
+          <!-- Event Tabs -->
+          <div class="flex justify-center mb-8">
+            <div
+              class="bg-white p-1 rounded-xl border border-stone-200 inline-flex shadow-sm"
+            >
+              <button
+                class="px-6 py-2 rounded-lg text-sm font-medium bg-gold-500 text-white shadow-md"
+              >
+                Resepsi (Malam)
+              </button>
+              <button
+                class="px-6 py-2 rounded-lg text-sm font-medium text-stone-500 hover:text-charcoal-900 hover:bg-stone-50 transition-colors"
+              >
+                Akad Nikah (Pagi)
+              </button>
+            </div>
+          </div>
+
+          <!-- Timeline Container -->
+          <div class="max-w-4xl mx-auto space-y-6 relative">
+            <!-- Vertical Line -->
+            <div
+              class="absolute left-[88px] top-4 bottom-4 w-0.5 bg-stone-200 -z-10"
+            ></div>
+
+            <!-- Timeline Item 1: Completed -->
+            <div
+              class="flex gap-6 opacity-60 group hover:opacity-100 transition-opacity"
+            >
+              <div class="w-16 pt-1 text-right">
+                <div class="text-sm font-bold text-charcoal-900">18:30</div>
+                <div class="text-xs text-stone-500">30 min</div>
+              </div>
+              <div
+                class="relative flex-1 bg-white p-5 rounded-xl border border-stone-200 shadow-sm"
+              >
+                <div
+                  class="absolute -left-[31px] top-5 w-3 h-3 bg-stone-400 rounded-full border-2 border-white shadow-sm"
+                ></div>
+                <div class="flex justify-between items-start mb-2">
+                  <h3 class="font-bold text-charcoal-900">
+                    Registrasi Tamu & Cocktail
+                  </h3>
+                  <span
+                    class="px-2 py-0.5 bg-stone-100 text-stone-600 text-[10px] font-bold uppercase rounded"
+                    >Selesai</span
+                  >
+                </div>
+                <p class="text-sm text-stone-500 mb-3">
+                  Tamu mulai berdatangan, welcome drink disajikan di foyer.
+                  Penerima tamu standby dengan QR Scanner.
+                </p>
+                <div class="flex items-center gap-3 text-xs text-stone-400">
+                  <span class="flex items-center gap-1"
+                    ><i data-lucide="user" class="w-3 h-3"></i> PIC: Usher
+                    Team</span
+                  >
+                  <span class="flex items-center gap-1"
+                    ><i data-lucide="map-pin" class="w-3 h-3"></i> Foyer
+                    Area</span
+                  >
+                </div>
+              </div>
+            </div>
+
+            <!-- Timeline Item 2: ACTIVE (LIVE) -->
+            <div class="flex gap-6">
+              <div class="w-16 pt-1 text-right">
+                <div class="text-sm font-bold text-green-600">19:00</div>
+                <div class="text-xs text-green-500 font-medium">Live</div>
+              </div>
+              <div
+                class="relative flex-1 bg-white p-6 rounded-xl border-2 border-green-500 shadow-lg shadow-green-500/10 transform scale-[1.02] transition-transform"
+              >
+                <div
+                  class="absolute -left-[32px] top-6 w-4 h-4 bg-green-500 rounded-full border-2 border-white shadow-md animate-pulse"
+                ></div>
+                <div class="flex justify-between items-start mb-2">
+                  <h3 class="text-lg font-bold text-charcoal-900">
+                    Entrance Pengantin (Kirab)
+                  </h3>
+                  <div class="flex gap-2">
+                    <button
+                      class="p-1.5 rounded-md hover:bg-stone-100 text-stone-400 hover:text-charcoal-900"
+                    >
+                      <i data-lucide="edit-3" class="w-4 h-4"></i>
+                    </button>
+                  </div>
+                </div>
+                <p class="text-sm text-stone-600 mb-4">
+                  Lagu: "Beautiful in White". Urutan: Parents -> Groom -> Bride.
+                  Confetti ditembakkan saat di tengah aisle.
+                </p>
+
+                <!-- Active Controls -->
+                <div
+                  class="bg-stone-50 rounded-lg p-3 flex items-center justify-between border border-stone-100"
+                >
+                  <div class="flex items-center gap-3 text-xs font-medium">
+                    <span class="flex items-center gap-1 text-charcoal-900"
+                      ><i data-lucide="mic" class="w-3 h-3 text-gold-500"></i>
+                      MC: Standby</span
+                    >
+                    <span class="flex items-center gap-1 text-charcoal-900"
+                      ><i data-lucide="music" class="w-3 h-3 text-gold-500"></i>
+                      Sound: Ready</span
+                    >
+                  </div>
+                  <button
+                    class="px-3 py-1.5 bg-green-600 text-white text-xs font-bold rounded shadow-sm hover:bg-green-700"
+                  >
+                    Selesaikan Sesi
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Timeline Item 3: Upcoming -->
+            <div class="flex gap-6">
+              <div class="w-16 pt-1 text-right">
+                <div class="text-sm font-bold text-charcoal-900">19:15</div>
+                <div class="text-xs text-stone-500">15 min</div>
+              </div>
+              <div
+                class="relative flex-1 bg-white p-5 rounded-xl border border-stone-200 shadow-sm hover:border-gold-300 transition-colors cursor-pointer group"
+              >
+                <div
+                  class="absolute -left-[31px] top-5 w-3 h-3 bg-white border-2 border-gold-500 rounded-full shadow-sm"
+                ></div>
+                <div class="flex justify-between items-start mb-2">
+                  <h3 class="font-bold text-charcoal-900">
+                    Sambutan Keluarga & Doa
+                  </h3>
+                  <button
+                    class="opacity-0 group-hover:opacity-100 p-1 rounded hover:bg-stone-100 text-stone-400"
+                  >
+                    <i data-lucide="more-horizontal" class="w-4 h-4"></i>
+                  </button>
+                </div>
+                <p class="text-sm text-stone-500 mb-3">
+                  Sambutan oleh Bpk. Hermawan (Pihak Pria). Dilanjutkan doa oleh
+                  Ust. Maulana.
+                </p>
+                <div class="flex items-center gap-3 text-xs text-stone-400">
+                  <span class="flex items-center gap-1"
+                    ><i data-lucide="user" class="w-3 h-3"></i> PIC: Stage
+                    Manager</span
+                  >
+                </div>
+              </div>
+            </div>
+
+            <!-- Timeline Item 4: Upcoming -->
+            <div class="flex gap-6">
+              <div class="w-16 pt-1 text-right">
+                <div class="text-sm font-bold text-charcoal-900">19:30</div>
+                <div class="text-xs text-stone-500">60 min</div>
+              </div>
+              <div
+                class="relative flex-1 bg-white p-5 rounded-xl border border-stone-200 shadow-sm hover:border-gold-300 transition-colors cursor-pointer group"
+              >
+                <div
+                  class="absolute -left-[31px] top-5 w-3 h-3 bg-white border-2 border-stone-300 rounded-full shadow-sm"
+                ></div>
+                <div class="flex justify-between items-start mb-2">
+                  <h3 class="font-bold text-charcoal-900">
+                    Ramah Tamah & Foto
+                  </h3>
+                  <button
+                    class="opacity-0 group-hover:opacity-100 p-1 rounded hover:bg-stone-100 text-stone-400"
+                  >
+                    <i data-lucide="more-horizontal" class="w-4 h-4"></i>
+                  </button>
+                </div>
+                <p class="text-sm text-stone-500 mb-3">
+                  Sesi salam-salaman VIP didahulukan. Catering dibuka. Band
+                  mulai perform lagu upbeat.
+                </p>
+                <div class="flex items-center gap-3 text-xs text-stone-400">
+                  <span class="flex items-center gap-1"
+                    ><i data-lucide="camera" class="w-3 h-3"></i> PIC:
+                    Documentation</span
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Add New Button -->
+          <div class="max-w-4xl mx-auto mt-8 flex justify-center">
+            <button
+              class="flex items-center gap-2 px-6 py-3 bg-white border border-dashed border-stone-300 rounded-xl text-stone-500 font-medium hover:border-gold-500 hover:text-gold-600 hover:bg-gold-50 transition-all w-full justify-center"
+            >
+              <i data-lucide="plus-circle" class="w-5 h-5"></i> Tambah Sesi Baru
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE: GIFTS & ANGPAO (New!) -->
+    <section
+      id="view-gifts"
+      class="hidden-section h-screen bg-cream-50 flex overflow-hidden"
+    >
+      <!-- Sidebar -->
+      <aside
+        class="w-64 bg-charcoal-900 text-white flex-shrink-0 hidden md:flex flex-col"
+      >
+        <div class="p-6 flex items-center gap-2 border-b border-gray-800">
+          <div
+            class="w-8 h-8 bg-gold-500 rounded-tr-lg rounded-bl-lg flex items-center justify-center"
+          >
+            <span class="text-white font-serif font-bold text-lg">A</span>
+          </div>
+          <span class="font-serif text-xl font-bold">Asira.</span>
+        </div>
+
+        <div class="flex-1 overflow-y-auto py-6 px-3 space-y-1">
+          <a
+            href="#"
+            onclick="showPage('dashboard')"
+            class="flex items-center gap-3 px-3 py-2 text-stone-400 hover:bg-gray-800 hover:text-white rounded-lg text-sm font-medium transition-colors"
+          >
+            <i data-lucide="layout-dashboard" class="w-5 h-5"></i> Dashboard
+          </a>
+          <a
+            href="#"
+            onclick="showPage('guests')"
+            class="flex items-center gap-3 px-3 py-2 text-stone-400 hover:bg-gray-800 hover:text-white rounded-lg text-sm font-medium transition-colors"
+          >
+            <i data-lucide="users" class="w-5 h-5"></i> Guest List
+          </a>
+          <a
+            href="#"
+            onclick="showPage('rundown')"
+            class="flex items-center gap-3 px-3 py-2 text-stone-400 hover:bg-gray-800 hover:text-white rounded-lg text-sm font-medium transition-colors"
+          >
+            <i data-lucide="calendar" class="w-5 h-5"></i> Rundown
+          </a>
+          <a
+            href="#"
+            onclick="showPage('gifts')"
+            class="flex items-center gap-3 px-3 py-2 bg-gold-500/10 text-gold-400 rounded-lg text-sm font-medium"
+          >
+            <i data-lucide="gift" class="w-5 h-5"></i> Gifts & Angpao
+          </a>
+          <a
+            href="#"
+            onclick="showPage('settings')"
+            class="flex items-center gap-3 px-3 py-2 text-stone-400 hover:bg-gray-800 hover:text-white rounded-lg text-sm font-medium transition-colors"
+          >
+            <i data-lucide="settings" class="w-5 h-5"></i> Pengaturan
+          </a>
+        </div>
+
+        <div class="p-4 border-t border-gray-800">
+          <div class="flex items-center gap-3">
+            <div
+              class="w-10 h-10 rounded-full bg-gold-500 flex items-center justify-center font-bold text-charcoal-900"
+            >
+              M
+            </div>
+            <div class="flex-1">
+              <div class="text-sm font-medium text-white">Majestic EO</div>
+              <div class="text-xs text-stone-500">Pro Plan</div>
+            </div>
+          </div>
+          <button
+            onclick="showPage('home')"
+            class="mt-4 w-full flex items-center justify-center gap-2 text-xs text-stone-400 hover:text-white"
+          >
+            <i data-lucide="log-out" class="w-3 h-3"></i> Keluar
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Content Area -->
+      <div class="flex-1 flex flex-col h-screen overflow-hidden">
+        <!-- Top Header -->
+        <header
+          class="h-16 bg-white border-b border-stone-200 flex items-center justify-between px-6 shadow-sm z-10"
+        >
+          <div class="flex items-center gap-4">
+            <button class="md:hidden text-charcoal-900">
+              <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+            <div>
+              <h1 class="text-lg font-serif font-bold text-charcoal-900">
+                Buku Tamu Digital & Hadiah
+              </h1>
+              <p class="text-xs text-stone-500">
+                Mencatat amplop dan kado secara real-time
+              </p>
+            </div>
+          </div>
+          <div class="flex items-center gap-4">
+            <button
+              class="flex items-center gap-2 px-4 py-2 bg-charcoal-900 text-white rounded-lg text-xs font-medium hover:bg-charcoal-800"
+            >
+              <i data-lucide="download" class="w-3 h-3"></i> Export Report
+            </button>
+          </div>
+        </header>
+
+        <!-- Gifts Content -->
+        <div class="flex-1 overflow-y-auto p-6 dash-scroll">
+          <!-- Quick Stats -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <!-- Total Angpao (Masked) -->
+            <div
+              class="bg-charcoal-900 p-6 rounded-xl border border-charcoal-800 shadow-lg text-white relative overflow-hidden group"
+            >
+              <div class="absolute right-0 top-0 p-4 opacity-10">
+                <i data-lucide="wallet" class="w-24 h-24 text-white"></i>
+              </div>
+              <p class="text-sm text-gray-400 mb-1">
+                Total Amplop Masuk (Estimasi)
+              </p>
+              <div class="flex items-center gap-3">
+                <h3 class="text-3xl font-serif font-bold">Rp 45.***.***</h3>
+                <button class="text-gray-500 hover:text-white">
+                  <i data-lucide="eye-off" class="w-4 h-4"></i>
+                </button>
+              </div>
+              <div class="mt-4 flex gap-2">
+                <span class="px-2 py-1 bg-white/10 rounded text-xs"
+                  >Digital: Rp 15jt</span
+                >
+                <span class="px-2 py-1 bg-white/10 rounded text-xs"
+                  >Fisik: 124 Amplop</span
+                >
+              </div>
+            </div>
+
+            <!-- Physical Gifts -->
+            <div
+              class="bg-white p-6 rounded-xl border border-stone-200 shadow-sm flex flex-col justify-between"
+            >
+              <div>
+                <p class="text-sm text-stone-500 mb-1">Kado Fisik Diterima</p>
+                <h3 class="text-3xl font-serif font-bold text-charcoal-900">
+                  142
+                  <span class="text-lg font-sans font-normal text-stone-400"
+                    >Box</span
+                  >
+                </h3>
+              </div>
+              <div class="w-full bg-stone-100 rounded-full h-1.5 mt-4">
+                <div
+                  class="bg-gold-500 h-1.5 rounded-full"
+                  style="width: 70%"
+                ></div>
+              </div>
+              <p class="text-xs text-stone-400 mt-2">
+                70% telah diberi label nomor
+              </p>
+            </div>
+
+            <!-- Input Form (Quick) -->
+            <div
+              class="bg-gold-50 p-6 rounded-xl border border-gold-200 shadow-sm"
+            >
+              <h4
+                class="font-bold text-charcoal-900 mb-3 flex items-center gap-2"
+              >
+                <i data-lucide="plus-circle" class="w-4 h-4 text-gold-600"></i>
+                Input Cepat (Meja Penerima)
+              </h4>
+              <form
+                class="space-y-3"
+                onsubmit="event.preventDefault(); alert('Data tersimpan!');"
+              >
+                <input
+                  type="text"
+                  placeholder="Scan QR / Cari Nama..."
+                  class="w-full px-3 py-2 bg-white border border-gold-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-gold-500"
+                />
+                <div class="flex gap-2">
+                  <input
+                    type="text"
+                    placeholder="Nomor Amplop (Cth: A-12)"
+                    class="flex-1 px-3 py-2 bg-white border border-gold-300 rounded-lg text-sm"
+                  />
+                  <button
+                    class="px-4 py-2 bg-gold-600 text-white rounded-lg text-sm font-bold shadow-md hover:bg-gold-700"
+                  >
+                    Simpan
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- Main Table Area -->
+          <div
+            class="bg-white rounded-xl border border-stone-100 shadow-sm overflow-hidden"
+          >
+            <!-- Table Tabs -->
+            <div
+              class="flex border-b border-stone-100 px-6 py-4 justify-between items-center"
+            >
+              <div class="flex gap-4">
+                <button
+                  class="font-bold text-charcoal-900 border-b-2 border-gold-500 pb-1"
+                >
+                  Log Buku Tamu
+                </button>
+                <button
+                  class="font-medium text-stone-400 hover:text-charcoal-900 pb-1"
+                >
+                  Hadiah Fisik
+                </button>
+              </div>
+              <div class="relative w-64">
+                <i
+                  data-lucide="search"
+                  class="absolute left-3 top-2.5 w-4 h-4 text-stone-400"
+                ></i>
+                <input
+                  type="text"
+                  placeholder="Cari nomor amplop..."
+                  class="w-full pl-9 pr-4 py-2 bg-stone-50 border-none rounded-lg text-sm focus:ring-1 focus:ring-gold-500"
+                />
+              </div>
+            </div>
+
+            <!-- Table -->
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-sm">
+                <thead class="bg-stone-50 text-stone-500">
+                  <tr>
+                    <th class="px-6 py-3 font-medium">No. Amplop</th>
+                    <th class="px-6 py-3 font-medium">Nama Tamu</th>
+                    <th class="px-6 py-3 font-medium">Jenis</th>
+                    <th class="px-6 py-3 font-medium">Nominal / Ket</th>
+                    <th class="px-6 py-3 font-medium">Waktu</th>
+                    <th class="px-6 py-3 font-medium text-right">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-stone-100">
+                  <!-- Row 1 -->
+                  <tr class="hover:bg-cream-50/50 transition-colors">
+                    <td class="px-6 py-4">
+                      <span
+                        class="font-mono font-bold text-charcoal-900 bg-stone-100 px-2 py-1 rounded"
+                        >#A-042</span
+                      >
+                    </td>
+                    <td class="px-6 py-4">
+                      <div class="font-medium text-charcoal-900">
+                        Bpk. Hartono & Istri
+                      </div>
+                      <div class="text-xs text-stone-400">VVIP</div>
+                    </td>
+                    <td class="px-6 py-4">
+                      <span
+                        class="px-2 py-1 bg-green-100 text-green-700 text-xs rounded-full font-medium"
+                        >Transfer QRIS</span
+                      >
+                    </td>
+                    <td class="px-6 py-4 font-medium text-charcoal-900">
+                      Rp 5.000.000
+                    </td>
+                    <td class="px-6 py-4 text-stone-500">19:45</td>
+                    <td class="px-6 py-4 text-right">
+                      <button class="text-stone-400 hover:text-charcoal-900">
+                        <i data-lucide="edit-2" class="w-4 h-4"></i>
+                      </button>
+                    </td>
+                  </tr>
+                  <!-- Row 2 -->
+                  <tr class="hover:bg-cream-50/50 transition-colors">
+                    <td class="px-6 py-4">
+                      <span
+                        class="font-mono font-bold text-charcoal-900 bg-stone-100 px-2 py-1 rounded"
+                        >#B-112</span
+                      >
+                    </td>
+                    <td class="px-6 py-4">
+                      <div class="font-medium text-charcoal-900">
+                        Sarah Wijaya
+                      </div>
+                      <div class="text-xs text-stone-400">VIP</div>
+                    </td>
+                    <td class="px-6 py-4">
+                      <span
+                        class="px-2 py-1 bg-stone-100 text-stone-600 text-xs rounded-full font-medium"
+                        >Amplop Fisik</span
+                      >
+                    </td>
+                    <td class="px-6 py-4 text-stone-400 italic">
+                      Belum dibuka
+                    </td>
+                    <td class="px-6 py-4 text-stone-500">19:42</td>
+                    <td class="px-6 py-4 text-right">
+                      <button class="text-stone-400 hover:text-charcoal-900">
+                        <i data-lucide="edit-2" class="w-4 h-4"></i>
+                      </button>
+                    </td>
+                  </tr>
+                  <!-- Row 3 -->
+                  <tr class="hover:bg-cream-50/50 transition-colors">
+                    <td class="px-6 py-4">
+                      <span
+                        class="font-mono font-bold text-charcoal-900 bg-stone-100 px-2 py-1 rounded"
+                        >#K-005</span
+                      >
+                    </td>
+                    <td class="px-6 py-4">
+                      <div class="font-medium text-charcoal-900">
+                        Andi Pratama
+                      </div>
+                      <div class="text-xs text-stone-400">Reguler</div>
+                    </td>
+                    <td class="px-6 py-4">
+                      <span
+                        class="px-2 py-1 bg-gold-100 text-gold-700 text-xs rounded-full font-medium"
+                        >Kado Fisik</span
+                      >
+                    </td>
+                    <td class="px-6 py-4 text-stone-600">
+                      Box Besar (Blender)
+                    </td>
+                    <td class="px-6 py-4 text-stone-500">19:28</td>
+                    <td class="px-6 py-4 text-right">
+                      <button class="text-stone-400 hover:text-charcoal-900">
+                        <i data-lucide="edit-2" class="w-4 h-4"></i>
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE: SETTINGS (New!) -->
+    <section
+      id="view-settings"
+      class="hidden-section h-screen bg-cream-50 flex overflow-hidden"
+    >
+      <!-- Sidebar -->
+      <aside
+        class="w-64 bg-charcoal-900 text-white flex-shrink-0 hidden md:flex flex-col"
+      >
+        <div class="p-6 flex items-center gap-2 border-b border-gray-800">
+          <div
+            class="w-8 h-8 bg-gold-500 rounded-tr-lg rounded-bl-lg flex items-center justify-center"
+          >
+            <span class="text-white font-serif font-bold text-lg">A</span>
+          </div>
+          <span class="font-serif text-xl font-bold">Asira.</span>
+        </div>
+
+        <div class="flex-1 overflow-y-auto py-6 px-3 space-y-1">
+          <a
+            href="#"
+            onclick="showPage('dashboard')"
+            class="flex items-center gap-3 px-3 py-2 text-stone-400 hover:bg-gray-800 hover:text-white rounded-lg text-sm font-medium transition-colors"
+          >
+            <i data-lucide="layout-dashboard" class="w-5 h-5"></i> Dashboard
+          </a>
+          <a
+            href="#"
+            onclick="showPage('guests')"
+            class="flex items-center gap-3 px-3 py-2 text-stone-400 hover:bg-gray-800 hover:text-white rounded-lg text-sm font-medium transition-colors"
+          >
+            <i data-lucide="users" class="w-5 h-5"></i> Guest List
+          </a>
+          <a
+            href="#"
+            onclick="showPage('rundown')"
+            class="flex items-center gap-3 px-3 py-2 text-stone-400 hover:bg-gray-800 hover:text-white rounded-lg text-sm font-medium transition-colors"
+          >
+            <i data-lucide="calendar" class="w-5 h-5"></i> Rundown
+          </a>
+          <a
+            href="#"
+            onclick="showPage('gifts')"
+            class="flex items-center gap-3 px-3 py-2 text-stone-400 hover:bg-gray-800 hover:text-white rounded-lg text-sm font-medium transition-colors"
+          >
+            <i data-lucide="gift" class="w-5 h-5"></i> Gifts & Angpao
+          </a>
+          <a
+            href="#"
+            onclick="showPage('settings')"
+            class="flex items-center gap-3 px-3 py-2 bg-gold-500/10 text-gold-400 rounded-lg text-sm font-medium"
+          >
+            <i data-lucide="settings" class="w-5 h-5"></i> Pengaturan
+          </a>
+        </div>
+
+        <div class="p-4 border-t border-gray-800">
+          <div class="flex items-center gap-3">
+            <div
+              class="w-10 h-10 rounded-full bg-gold-500 flex items-center justify-center font-bold text-charcoal-900"
+            >
+              M
+            </div>
+            <div class="flex-1">
+              <div class="text-sm font-medium text-white">Majestic EO</div>
+              <div class="text-xs text-stone-500">Pro Plan</div>
+            </div>
+          </div>
+          <button
+            onclick="showPage('home')"
+            class="mt-4 w-full flex items-center justify-center gap-2 text-xs text-stone-400 hover:text-white"
+          >
+            <i data-lucide="log-out" class="w-3 h-3"></i> Keluar
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Content Area -->
+      <div class="flex-1 flex flex-col h-screen overflow-hidden">
+        <!-- Top Header -->
+        <header
+          class="h-16 bg-white border-b border-stone-200 flex items-center justify-between px-6 shadow-sm z-10"
+        >
+          <div class="flex items-center gap-4">
+            <button class="md:hidden text-charcoal-900">
+              <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+            <div>
+              <h1 class="text-lg font-serif font-bold text-charcoal-900">
+                Pengaturan Akun
+              </h1>
+              <p class="text-xs text-stone-500">
+                Kelola profil wedding organizer dan anggota tim
+              </p>
+            </div>
+          </div>
+        </header>
+
+        <!-- Settings Content -->
+        <div class="flex-1 overflow-y-auto p-6 dash-scroll">
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Left: Menu Settings -->
+            <div class="lg:col-span-1 space-y-6">
+              <!-- Profile Card -->
+              <div
+                class="bg-white p-6 rounded-xl border border-stone-100 shadow-sm text-center"
+              >
+                <div class="relative w-24 h-24 mx-auto mb-4">
+                  <div
+                    class="w-24 h-24 rounded-full bg-charcoal-900 text-white flex items-center justify-center text-3xl font-serif font-bold border-4 border-white shadow-lg"
+                  >
+                    M
+                  </div>
+                  <button
+                    class="absolute bottom-0 right-0 p-1.5 bg-gold-500 text-white rounded-full border-2 border-white hover:bg-gold-600 shadow-sm"
+                  >
+                    <i data-lucide="camera" class="w-4 h-4"></i>
+                  </button>
+                </div>
+                <h2 class="text-xl font-serif font-bold text-charcoal-900">
+                  Majestic Planner
+                </h2>
+                <p class="text-sm text-stone-500">Jakarta, ID</p>
+                <div
+                  class="mt-4 inline-flex px-3 py-1 bg-gold-100 text-gold-700 text-xs font-bold rounded-full uppercase tracking-wide"
+                >
+                  Pro Plan
+                </div>
+              </div>
+
+              <!-- Menu Links -->
+              <div
+                class="bg-white rounded-xl border border-stone-100 shadow-sm overflow-hidden"
+              >
+                <div
+                  class="p-4 border-b border-stone-100 font-bold text-stone-400 text-xs uppercase tracking-wider"
+                >
+                  Navigasi
+                </div>
+                <nav class="flex flex-col p-2 space-y-1">
+                  <a
+                    href="#"
+                    class="flex items-center gap-3 px-3 py-2 bg-cream-100 text-gold-700 rounded-lg text-sm font-medium"
+                  >
+                    <i data-lucide="user" class="w-4 h-4"></i> Profil Umum
+                  </a>
+                  <a
+                    href="#"
+                    class="flex items-center gap-3 px-3 py-2 text-stone-500 hover:bg-stone-50 rounded-lg text-sm font-medium"
+                  >
+                    <i data-lucide="users" class="w-4 h-4"></i> Anggota Tim
+                  </a>
+                  <a
+                    href="#"
+                    class="flex items-center gap-3 px-3 py-2 text-stone-500 hover:bg-stone-50 rounded-lg text-sm font-medium"
+                  >
+                    <i data-lucide="credit-card" class="w-4 h-4"></i> Billing &
+                    Invoice
+                  </a>
+                  <a
+                    href="#"
+                    class="flex items-center gap-3 px-3 py-2 text-stone-500 hover:bg-stone-50 rounded-lg text-sm font-medium"
+                  >
+                    <i data-lucide="bell" class="w-4 h-4"></i> Notifikasi
+                  </a>
+                </nav>
+              </div>
+            </div>
+
+            <!-- Right: Content Forms -->
+            <div class="lg:col-span-2 space-y-8">
+              <!-- General Info -->
+              <div
+                class="bg-white p-8 rounded-xl border border-stone-100 shadow-sm"
+              >
+                <h3
+                  class="text-lg font-bold text-charcoal-900 mb-6 border-b border-stone-100 pb-4"
+                >
+                  Informasi Bisnis
+                </h3>
+                <form class="space-y-4">
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                      <label
+                        class="block text-xs font-bold text-stone-500 uppercase mb-1"
+                        >Nama Bisnis</label
+                      >
+                      <input
+                        type="text"
+                        value="Majestic Planner"
+                        class="w-full px-4 py-2 border border-stone-200 rounded-lg text-sm text-charcoal-900 focus:ring-1 focus:ring-gold-500"
+                      />
+                    </div>
+                    <div>
+                      <label
+                        class="block text-xs font-bold text-stone-500 uppercase mb-1"
+                        >Website</label
+                      >
+                      <input
+                        type="text"
+                        value="www.majestic.com"
+                        class="w-full px-4 py-2 border border-stone-200 rounded-lg text-sm text-charcoal-900 focus:ring-1 focus:ring-gold-500"
+                      />
+                    </div>
+                  </div>
+                  <div>
+                    <label
+                      class="block text-xs font-bold text-stone-500 uppercase mb-1"
+                      >Bio Singkat</label
+                    >
+                    <textarea
+                      rows="3"
+                      class="w-full px-4 py-2 border border-stone-200 rounded-lg text-sm text-charcoal-900 focus:ring-1 focus:ring-gold-500"
+                    >
+Professional Wedding Organizer based in Jakarta since 2015.</textarea
+                    >
+                  </div>
+                  <div class="flex justify-end pt-4">
+                    <button
+                      class="px-6 py-2 bg-charcoal-900 text-white text-sm font-medium rounded-lg hover:bg-charcoal-800"
+                    >
+                      Simpan Perubahan
+                    </button>
+                  </div>
+                </form>
+              </div>
+
+              <!-- Team Members -->
+              <div
+                class="bg-white p-8 rounded-xl border border-stone-100 shadow-sm"
+              >
+                <div
+                  class="flex justify-between items-center mb-6 border-b border-stone-100 pb-4"
+                >
+                  <h3 class="text-lg font-bold text-charcoal-900">
+                    Manajemen Tim
+                  </h3>
+                  <button
+                    class="flex items-center gap-2 px-3 py-1.5 bg-gold-50 text-gold-700 rounded-lg text-xs font-bold hover:bg-gold-100"
+                  >
+                    <i data-lucide="plus" class="w-3 h-3"></i> Undang Crew
+                  </button>
+                </div>
+
+                <div class="space-y-4">
+                  <!-- Member 1 (Owner) -->
+                  <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                      <div
+                        class="w-10 h-10 rounded-full bg-charcoal-900 text-white flex items-center justify-center font-bold"
+                      >
+                        AD
+                      </div>
+                      <div>
+                        <p class="text-sm font-bold text-charcoal-900">
+                          Admin Utama (Anda)
+                        </p>
+                        <p class="text-xs text-stone-400">admin@majestic.com</p>
+                      </div>
+                    </div>
+                    <span
+                      class="px-2 py-1 bg-stone-100 text-stone-600 text-xs rounded"
+                      >Owner</span
+                    >
+                  </div>
+                  <!-- Member 2 -->
+                  <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                      <div
+                        class="w-10 h-10 rounded-full bg-stone-200 text-stone-600 flex items-center justify-center font-bold"
+                      >
+                        R
+                      </div>
+                      <div>
+                        <p class="text-sm font-bold text-charcoal-900">
+                          Rina Melati
+                        </p>
+                        <p class="text-xs text-stone-400">rina@majestic.com</p>
+                      </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                      <span
+                        class="px-2 py-1 bg-green-100 text-green-700 text-xs rounded"
+                        >Active</span
+                      >
+                      <button class="text-stone-400 hover:text-red-500">
+                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                      </button>
+                    </div>
+                  </div>
+                  <!-- Member 3 (Pending) -->
+                  <div class="flex items-center justify-between opacity-75">
+                    <div class="flex items-center gap-3">
+                      <div
+                        class="w-10 h-10 rounded-full border-2 border-dashed border-stone-300 text-stone-400 flex items-center justify-center"
+                      >
+                        ?
+                      </div>
+                      <div>
+                        <p class="text-sm font-bold text-charcoal-900">
+                          Budi Santoso
+                        </p>
+                        <p class="text-xs text-stone-400">budi.s@gmail.com</p>
+                      </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                      <span
+                        class="px-2 py-1 bg-yellow-100 text-yellow-700 text-xs rounded"
+                        >Pending Invite</span
+                      >
+                      <button class="text-stone-400 hover:text-charcoal-900">
+                        <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+      // Init Icons
+      lucide.createIcons();
+
+      // Mobile Menu Logic
+      function toggleMobileMenu() {
+        const menu = document.getElementById("mobile-menu");
+        menu.classList.toggle("hidden-section");
+      }
+
+      function closeMobileMenu() {
+        document.getElementById("mobile-menu").classList.add("hidden-section");
+      }
+
+      // Send WhatsApp Logic (Simulated)
+      function sendWA(name, phone, link) {
+        const message = encodeURIComponent(
+          `Kepada Yth. ${name},\n\nKami mengundang Anda untuk hadir di pernikahan Putra & Putri. Mohon konfirmasi kehadiran melalui link berikut:\nhttps://${link}\n\nTerima kasih.`
+        );
+        // Simulate opening WhatsApp Web/App
+        // window.open(`https://wa.me/${phone}?text=${message}`, '_blank');
+        alert(
+          `Membuka WhatsApp untuk mengirim ke ${name} (${phone})...\n\nPesan: ${decodeURIComponent(
+            message
+          )}`
+        );
+      }
+
+      // Single Page Navigation Logic
+      function showPage(pageId) {
+        // 1. Hide all views
+        const views = [
+          "view-home",
+          "view-login",
+          "view-register",
+          "view-dashboard",
+          "view-guests",
+          "view-rundown",
+          "view-gifts",
+          "view-settings",
+        ];
+        views.forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.classList.add("hidden-section");
+        });
+
+        // 2. Hide Main Navbar on Dashboard Pages
+        const mainNavbar = document.getElementById("main-navbar");
+        const dashboardPages = [
+          "dashboard",
+          "guests",
+          "rundown",
+          "gifts",
+          "settings",
+        ];
+
+        if (dashboardPages.includes(pageId)) {
+          mainNavbar.classList.add("hidden-section");
+        } else {
+          mainNavbar.classList.remove("hidden-section");
+        }
+
+        // 3. Show requested view
+        const targetView = document.getElementById("view-" + pageId);
+        if (targetView) {
+          targetView.classList.remove("hidden-section");
+        }
+
+        // 4. Scroll to top
+        window.scrollTo(0, 0);
+      }
+    </script>
+  </body>
+</html>
